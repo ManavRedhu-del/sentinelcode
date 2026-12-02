@@ -750,6 +750,12 @@ async function runInteractivePython(code, out){
         pre.className='con '+(p.ok?'ok':'err');
         if(!p.ok) trackEvent({errors:1});
         if(!pre.textContent.trim()) pre.textContent='(no output)';
+        if(p.exec_ms!=null){
+          const ms=document.createElement('div');
+          ms.className='mut'; ms.style.cssText='font-size:11px;margin-top:6px';
+          ms.textContent=`⏱ Executed in ${p.exec_ms} ms`;
+          out.appendChild(ms);
+        }
         break;
       }
     }
@@ -783,7 +789,7 @@ async function runCode(code,out,stdin='',stdinEl=null){
     return;
   }
   out.innerHTML='<div class="load">Running</div>';
-  try{const r=await api('run',{code,stdin});if(!r.ok)trackEvent({errors:1});out.innerHTML=`<pre class="con ${r.ok?'ok':'err'}">${esc(r.output)}</pre>`}
+  try{const r=await api('run',{code,stdin});if(!r.ok)trackEvent({errors:1});out.innerHTML=`<pre class="con ${r.ok?'ok':'err'}">${esc(r.output)}</pre>${r.exec_ms!=null?`<div class="mut" style="font-size:11px;margin-top:4px">⏱ Executed in ${r.exec_ms} ms</div>`:''}`}
   catch(e){trackEvent({errors:1});out.innerHTML=`<pre class="con err">${esc(e.message)}</pre>`}
 }
 document.addEventListener('click',e=>{
@@ -954,10 +960,14 @@ async function viewLearning(){
       <div class="book-overview">
         <div class="bar" style="justify-content:space-between;margin-bottom:6px">
           <strong style="color:var(--ac);font-size:13.5px">Chapter Overview &amp; Key Takeaways</strong>
-          <button class="btn sm" id="deepDiveBtn">✨ Elaborate with AI</button>
+          <div class="bar">
+            <button class="btn sm" id="syntaxBtn">📋 Syntax Table</button>
+            <button class="btn sm" id="deepDiveBtn">✨ Elaborate with AI</button>
+          </div>
         </div>
         ${c.overview?`<p style="margin:0;font-size:14px">${esc(c.overview)}</p>`:''}
         ${(c.takeaways||[]).length?`<ul>${c.takeaways.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+        <div id="syntaxBox"></div>
         <div id="deepDiveBox"></div>
       </div>`:'';
 
@@ -1057,6 +1067,25 @@ async function viewLearning(){
       };
     }
 
+    const synBtn=$('#syntaxBtn');
+    if(synBtn){
+      synBtn.onclick=()=>{
+        const box=$('#syntaxBox');
+        guarded(synBtn,box,async()=>{
+          const d=await api('book/syntax_table',{chapter_num:c.number});
+          const rows=d.rows||[];
+          box.innerHTML=`
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)">
+              <strong style="color:var(--ac)">📋 Syntax &amp; Key Methods Reference</strong>
+              <table class="test-tbl" style="margin-top:6px">
+                <thead><tr><th>Syntax</th><th>Description</th><th>Example</th></tr></thead>
+                <tbody>${rows.map(r=>`<tr><td><code>${esc(r.syntax)}</code></td><td>${esc(r.description)}</td><td><code>${esc(r.example)}</code></td></tr>`).join('')}</tbody>
+              </table>
+            </div>`;
+        });
+      };
+    }
+
     const ddBtn=$('#deepDiveBtn');
     if(ddBtn){
       ddBtn.onclick=()=>{
@@ -1080,7 +1109,7 @@ async function viewLearning(){
       b.textContent=a.hidden?'View Solution':'Hide Solution';
     });
 
-    $('#R').querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{
+    $('#R').querySelectorAll('[data-chk]').forEach(b=>b.onclick=async()=>{
       const qi=b.dataset.chk;
       const val=$(`#qai-${qi}`).value.trim();
       const card=$(`#qac-${qi}`);
@@ -1092,8 +1121,12 @@ async function viewLearning(){
         cur[qi]=val;
         store.set(qaKey,cur);
         card.classList.add('done');
-        st.textContent='Answered ✓';
         $('#qaProg').textContent=`${Object.keys(cur).length} / ${qs.length} answered`;
+        try{
+          const gr=await api('book/check_qa',{user_answer:val,expected_answer:qs[qi].answer||''});
+          st.textContent=gr.feedback||'Answered ✓';
+          st.style.color=gr.status==='Correct'?'var(--ac)':(gr.status==='Partially Correct'?'var(--warn)':'var(--bad)');
+        }catch{st.textContent='Answered ✓';}
       }
       sol.hidden=false;
       if(ansBtn)ansBtn.textContent='Hide Solution';
