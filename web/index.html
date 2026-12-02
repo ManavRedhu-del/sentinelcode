@@ -184,6 +184,16 @@ iframe.prev{width:100%;height:260px;border:1px solid var(--bd);border-radius:10p
   </div>
 </dialog>
 
+<dialog id="stdinDlg" style="width:min(480px,94vw)">
+  <h3 style="margin-top:0">⌨ Program Input (IDLE / Stdin)</h3>
+  <p class="mut" id="stdinHints" style="font-size:13px;margin:0 0 10px">This program reads input. Enter one line per input prompt:</p>
+  <textarea class="ed" id="stdinModalVal" rows="4" style="min-height:95px" placeholder="Type input line(s) here...&#10;e.g. Manav"></textarea>
+  <div class="bar" style="margin-top:12px;justify-content:flex-end">
+    <button class="btn" id="stdinCancel">Run Without Input</button>
+    <button class="btn pri" id="stdinGo">Run with Input ▶</button>
+  </div>
+</dialog>
+
 <script>
 const LANGS={Python:['py','python'],Java:['java','java'],C:['c','c'],'C++':['cpp','cpp'],JavaScript:['js','javascript'],TypeScript:['ts','typescript'],Go:['go','go'],Rust:['rs','rust']};
 const $=s=>document.querySelector(s);
@@ -252,14 +262,43 @@ $('#saveKey').onclick=async()=>{
 /* ---------- code blocks ---------- */
 function hl(code){const l=LANGS[S.lang][1];try{return window.hljs?hljs.highlight(code,{language:l}).value:esc(code)}catch{return esc(code)}}
 let uid=0;const blocks={};
+function needsInput(code){
+  return /\b(input\s*\(|sys\.stdin|Scanner\b|BufferedReader\b|scanf\s*\(|std::cin\b|cin\s*>>|getline\s*\(|prompt\s*\(|readline\s*\(|fmt\.Scan|io::stdin)/.test(code||'');
+}
+function extractPrompts(code){
+  const out=[];
+  const re=/(?:input|prompt)\s*\(\s*(['"`])((?:\\.|(?!\1).)*)\1\s*\)/g;
+  let m; while((m=re.exec(code||''))!==null) out.push(m[2]);
+  return out;
+}
+function askProgramInput(code){
+  return new Promise(resolve=>{
+    const prompts=extractPrompts(code);
+    $('#stdinHints').textContent=prompts.length
+      ? 'Detected prompt(s): ' + prompts.map(p=>`"${p}"`).join(', ') + ' — enter one line per input:'
+      : 'This program reads input. Enter one line per input (or leave blank):';
+    const box=$('#stdinModalVal');
+    box.value='';
+    const dlg=$('#stdinDlg');
+    const done=v=>{dlg.close();$('#stdinGo').onclick=null;$('#stdinCancel').onclick=null;resolve(v);};
+    $('#stdinGo').onclick=()=>done(box.value);
+    $('#stdinCancel').onclick=()=>done('');
+    dlg.showModal();
+    setTimeout(()=>box.focus(),40);
+  });
+}
+
 function codeBlock(code,{name='code',run=true,replace=false}={}){
   const id='b'+(++uid);blocks[id]=code;const ext=LANGS[S.lang][0];
+  const hasIn=run && needsInput(code);
+  const stdinBar=run?`<div class="stdin-row" style="margin-top:6px;display:${hasIn?'block':'none'}"><textarea class="in stdin-in" rows="2" style="resize:vertical;font:12.5px/1.4 ui-monospace,Consolas,monospace" placeholder="Program input (stdin — one line per input)"></textarea></div>`:'';
   const inner = run
-    ? `<div class="io-side"><pre><code>${hl(code)}</code></pre><div class="out"></div></div>`
+    ? `<div class="io-side"><pre><code>${hl(code)}</code></pre><div class="out"></div></div>${stdinBar}`
     : `<pre><code>${hl(code)}</code></pre><div class="out"></div>`;
   return `<div class="cb" id="${id}"><div class="bar"><span class="mut">${esc(name)}</span><span class="bar">
     <button class="btn sm" data-a="copy" data-id="${id}">Copy</button>
     <button class="btn sm" data-a="dl" data-id="${id}">Download .${ext}</button>
+    ${run?`<button class="btn sm" data-a="stdin" data-id="${id}" title="Provide input (stdin) for this program">⌨ Input</button>`:''}
     ${replace?`<button class="btn sm pri" data-a="replace" data-id="${id}">Replace My Code</button>`:''}
     ${run?`<button class="btn sm pri" data-a="run" data-id="${id}">Run</button>`:''}</span></div>
     ${inner}</div>`;
@@ -480,7 +519,23 @@ async function runWasmPython(code, stdin='') {
   const lines = [];
   _pyodide.setStdout({ batched: s => lines.push(s) });
   _pyodide.setStderr({ batched: s => lines.push(s) });
+  window._scStdinLines = (stdin || '').split(/\r?\n/);
+  if (window._scStdinLines.length === 1 && window._scStdinLines[0] === '') window._scStdinLines = [];
+  window._scOutLines = lines;
   try {
+    await _pyodide.runPythonAsync(
+      "import sys, io, builtins, js\n" +
+      "def _sc_input(prompt=''):\n" +
+      "    if js.window._scStdinLines.length > 0:\n" +
+      "        val = str(js.window._scStdinLines.shift())\n" +
+      "    else:\n" +
+      "        res = js.window.prompt(str(prompt) if prompt else 'Enter input:')\n" +
+      "        if res is None: raise EOFError('Input cancelled')\n" +
+      "        val = str(res)\n" +
+      "    if prompt: print(prompt + val)\n" +
+      "    return val\n" +
+      "builtins.input = _sc_input\n"
+    );
     await _pyodide.runPythonAsync(code);
     return { ok: true, output: lines.join('\n') || '(no output)' };
   } catch (e) {
@@ -525,8 +580,12 @@ document.addEventListener('click', e => {
   go('learn');
 });
 
-async function runCode(code,out,stdin=''){
+async function runCode(code,out,stdin='',stdinEl=null){
   if(S.lang==='HTML/CSS'){out.innerHTML=`<iframe class="prev" sandbox="allow-scripts" srcdoc="${esc(code)}"></iframe>`;return}
+  if(!stdin.trim() && needsInput(code) && !(useWasm && S.lang==='Python')){
+    stdin = await askProgramInput(code);
+    if(stdinEl && stdin){ stdinEl.value = stdin; const r=stdinEl.closest('.stdin-row'); if(r)r.style.display='block'; }
+  }
   if(useWasm && S.lang==='JavaScript'){
     const logs=[], orig=console.log;
     try{
@@ -551,15 +610,16 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.id,code=blocks[id];
   if(b.dataset.a==='copy'){navigator.clipboard.writeText(code);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}
   if(b.dataset.a==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code]));a.download='sentinelcode.'+LANGS[S.lang][0];a.click()}
-  if(b.dataset.a==='run')runCode(code,document.querySelector('#'+id+' .out'));
+  if(b.dataset.a==='stdin'){const r=document.querySelector('#'+id+' .stdin-row');if(r){r.style.display=r.style.display==='none'?'block':'none';const t=r.querySelector('textarea');if(t&&r.style.display==='block')t.focus();}}
+  if(b.dataset.a==='run'){const t=document.querySelector('#'+id+' .stdin-in');runCode(code,document.querySelector('#'+id+' .out'),t?t.value:'',t);}
   if(b.dataset.a==='replace'){const t=$('#code');if(t){t.value=code;t.focus()}}
 });
 document.addEventListener('keydown',e=>{
   if(e.target.classList.contains('ed')&&e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4}
 });
 const editor=(ph,val='')=>`<textarea class="ed" id="code" spellcheck="false" placeholder="${esc(ph)}">${esc(val)}</textarea>`;
-const consoleBox=()=>`<div class="con-wrap"><div class="bar"><button class="btn sm pri" id="runBtn">Run Code</button><input class="in" id="stdin" style="max-width:190px" placeholder="stdin (optional)"></div><div id="runOut" class="out" style="flex:1;display:flex;flex-direction:column;margin-top:8px"></div></div>`;
-const wireRun=()=>{const b=$('#runBtn');if(b)b.onclick=()=>runCode($('#code').value,$('#runOut'),$('#stdin').value)};
+const consoleBox=()=>`<div class="con-wrap"><div class="bar" style="align-items:stretch"><button class="btn sm pri" id="runBtn">Run Code</button><textarea class="in" id="stdin" rows="2" style="flex:1;min-width:160px;resize:vertical;font:12.5px/1.4 ui-monospace,Consolas,monospace" placeholder="Program input (stdin — one line per input())"></textarea></div><div id="runOut" class="out" style="flex:1;display:flex;flex-direction:column;margin-top:8px"></div></div>`;
+const wireRun=()=>{const b=$('#runBtn');if(b)b.onclick=()=>runCode($('#code').value,$('#runOut'),$('#stdin').value,$('#stdin'))};
 
 /* ---------- screens ---------- */
 function home(){
