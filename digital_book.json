@@ -33,6 +33,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Every Python program follows a predictable execution lifecycle: source code is parsed into tokens and syntax trees, checked for structural rules, and then either compiled to machine/bytecode or interpreted line by line. Understanding how your environment locates files, resolves imports, and reports line-numbered errors saves hours of debugging later."
+          },
+          {
+            "type": "prose",
+            "text": "In real-world projects, clean project structure, meaningful comments, and consistent formatting (such as 4-space indentation in Python or standard brace style in C-family languages) make code readable for teammates. Always verify your runtime version and run a small sanity check before adding complex logic."
+          },
+          {
+            "type": "heading",
             "text": "More example: A script that greets the user"
           },
           {
@@ -152,6 +164,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
+          },
+          {
+            "type": "heading",
             "text": "More example: Swapping two variables"
           },
           {
@@ -248,6 +272,18 @@
           {
             "type": "prose",
             "text": "Group Operators Example Arithmetic + - * / // % ** 7 // 2 = 3, 2 ** 3 = 8 Comparison == != < > <= >= 5 > 3 gives True Logical and or not x > 1 and x < 10 Assignment = += -= *= /= //= x += 1 Membership in, not in \"a\" in \"cat\" Identity is, is not x is None Bitwise & | ^ ~ << >> 5 & 3 = 1 Python supports chained comparison: 1 < x < 10. / always returns a float; // is floor division."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Operators combine variables and literals into expressions according to strict precedence and associativity rules (parentheses first, then unary/multiplicative, then additive, comparison, and logical operators). Integer division versus floating-point division and short-circuit evaluation in logical AND/OR are key details that affect correctness."
+          },
+          {
+            "type": "prose",
+            "text": "A frequent pitfall is confusing assignment (=) with equality comparison (==), or assuming floating-point arithmetic is exact (e.g., 0.1 + 0.2). Use parentheses whenever precedence could be misread, and guard division or modulo expressions against a zero divisor."
           },
           {
             "type": "heading",
@@ -366,6 +402,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
+          },
+          {
+            "type": "heading",
             "text": "More example: Reversing and counting in a string"
           },
           {
@@ -470,6 +518,18 @@
           {
             "type": "code",
             "text": "cmd = \"stop\"\nmatch cmd:\n    case \"go\":   print(\"Going\")\n    case \"stop\": print(\"Stopping\")\n    case _:      print(\"Unknown\")"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Conditional statements let a program branch dynamically based on boolean expressions evaluated at runtime. Conditions are checked top-to-bottom, and only the first matching branch executes—making branch ordering critical when ranges or overlapping conditions are involved."
+          },
+          {
+            "type": "prose",
+            "text": "Avoid deeply nested if/else pyramids by using guard clauses (early returns) and elif/else-if chains or pattern matching (match/switch). Always test boundary values (such as 0, negative numbers, and exact thresholds like >= vs >) to confirm edge cases take the intended branch."
           },
           {
             "type": "heading",
@@ -580,6 +640,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Loops automate repetitive computation over ranges, collections, or until a termination condition becomes false. Count-controlled loops (for) are ideal when the number of steps or items is known, while condition-controlled loops (while) handle sentinel-driven input or convergence algorithms."
+          },
+          {
+            "type": "prose",
+            "text": "The two classic loop bugs are off-by-one errors (stopping one element too early or late) and infinite loops caused by forgetting to update the loop variable inside a while block. Keep loop bodies focused, use break/continue sparingly, and trace small inputs (0, 1, and 2 iterations) by hand."
+          },
+          {
+            "type": "heading",
             "text": "More example: Sum of digits with a while loop"
           },
           {
@@ -687,6 +759,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
+          },
+          {
+            "type": "heading",
             "text": "More example: Second largest number in a list"
           },
           {
@@ -781,6 +865,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
+          },
+          {
+            "type": "heading",
             "text": "More example: Word frequency counter"
           },
           {
@@ -868,6 +964,18 @@
           {
             "type": "prose",
             "text": "• Parameters: positional, default, keyword, *args (tuple of extras), **kwargs (dict of extras). • Scope (LEGB): Local, Enclosing, Global, Built-in. Use global / nonlocal sparingly. • Mutable default arguments are a classic bug: use def f(x=None): x = x or []. • Functions are objects: they can be passed, returned and stored."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
           },
           {
             "type": "heading",
@@ -967,6 +1075,18 @@
           {
             "type": "code",
             "text": "squares = [n * n for n in range(6) if n % 2 == 0]       # [0, 4, 16]\nlookup = {w: len(w) for w in [\"hi\", \"python\"]}\nuniq = {c for c in \"banana\"}\nadd = lambda a, b: a + b\nprint(sorted([\"bb\", \"a\", \"ccc\"], key=len))\nprint(list(map(str.upper, [\"a\", \"b\"])), list(filter(lambda n: n > 1, [1, 2, 3])))"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
           },
           {
             "type": "heading",
@@ -1081,6 +1201,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Python organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: Using a standard module"
           },
           {
@@ -1175,6 +1307,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Python organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: Count the lines in a file"
           },
           {
@@ -1258,6 +1402,18 @@
           {
             "type": "code",
             "text": "try:\n    n = int(input(\"n: \"))\n    print(10 / n)\nexcept ValueError:\n    print(\"Not a number\")\nexcept ZeroDivisionError as e:\n    print(\"Error:\", e)\nelse:\n    print(\"No error\")\nfinally:\n    print(\"Always runs\")\nclass AgeError(Exception): pass\ndef check(a):\n    if a < 0: raise AgeError(\"age cannot be negative\")"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Exception and error-handling mechanisms separate normal execution flow from recovery logic when unexpected inputs, missing files, or division-by-zero conditions occur. Catching specific error types lets a program recover gracefully or report actionable diagnostics instead of crashing."
+          },
+          {
+            "type": "prose",
+            "text": "Never swallow errors silently with bare catch-all handlers—log or handle only the specific exceptions you expect, and validate untrusted user input at program boundaries. Cleanup logic (finally blocks, RAII, or defer) guarantees resources like files and sockets are always released."
           },
           {
             "type": "heading",
@@ -1368,6 +1524,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
+          },
+          {
+            "type": "heading",
             "text": "More example: A BankAccount class"
           },
           {
@@ -1467,6 +1635,18 @@
           {
             "type": "prose",
             "text": "Context managers (with) use __enter__ / __exit__ or contextlib.contextmanager."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Python, mastering 'Iterators, Generators and Decorators' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Iterators, Generators and Decorators', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -1576,6 +1756,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Python organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: Type hints with a default"
           },
           {
@@ -1675,6 +1867,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Python, mastering 'Next Steps and Best Practices' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Next Steps and Best Practices', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: A tiny to-do list"
           },
           {
@@ -1764,6 +1968,18 @@
           {
             "type": "prose",
             "text": "Java (Sun Microsystems, 1995; now Oracle) is a compiled, statically typed, object-oriented language. Source code (.java) is compiled by javac into bytecode (.class), which runs on the Java Virtual Machine (JVM) on any operating system. That is why Java is called platform independent. Term Meaning JVM Runs bytecode, manages memory and garbage collection JRE JVM plus core libraries needed to run programs JDK JRE plus compiler and tools needed to develop Install a JDK (17 or 21 LTS), then verify with java -version and javac -version."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Every Java program follows a predictable execution lifecycle: source code is parsed into tokens and syntax trees, checked for structural rules, and then either compiled to machine/bytecode or interpreted line by line. Understanding how your environment locates files, resolves imports, and reports line-numbered errors saves hours of debugging later."
+          },
+          {
+            "type": "prose",
+            "text": "In real-world projects, clean project structure, meaningful comments, and consistent formatting (such as 4-space indentation in Python or standard brace style in C-family languages) make code readable for teammates. Always verify your runtime version and run a small sanity check before adding complex logic."
           },
           {
             "type": "heading",
@@ -1869,6 +2085,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Every Java program follows a predictable execution lifecycle: source code is parsed into tokens and syntax trees, checked for structural rules, and then either compiled to machine/bytecode or interpreted line by line. Understanding how your environment locates files, resolves imports, and reports line-numbered errors saves hours of debugging later."
+          },
+          {
+            "type": "prose",
+            "text": "In real-world projects, clean project structure, meaningful comments, and consistent formatting (such as 4-space indentation in Python or standard brace style in C-family languages) make code readable for teammates. Always verify your runtime version and run a small sanity check before adding complex logic."
+          },
+          {
+            "type": "heading",
             "text": "More example: Printing and reading command-line arguments"
           },
           {
@@ -1960,6 +2188,18 @@
           {
             "type": "prose",
             "text": "Primitives hold values directly; objects (including wrapper classes Integer, Double) are references. Autoboxing converts between them automatically."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           },
           {
             "type": "heading",
@@ -2070,6 +2310,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Operators combine variables and literals into expressions according to strict precedence and associativity rules (parentheses first, then unary/multiplicative, then additive, comparison, and logical operators). Integer division versus floating-point division and short-circuit evaluation in logical AND/OR are key details that affect correctness."
+          },
+          {
+            "type": "prose",
+            "text": "A frequent pitfall is confusing assignment (=) with equality comparison (==), or assuming floating-point arithmetic is exact (e.g., 0.1 + 0.2). Use parentheses whenever precedence could be misread, and guard division or modulo expressions against a zero divisor."
+          },
+          {
+            "type": "heading",
             "text": "More example: Swap without a temporary variable"
           },
           {
@@ -2161,6 +2413,18 @@
           {
             "type": "code",
             "text": "String day = \"SAT\";\nint n = switch (day) {\n    case \"SAT\", \"SUN\" -> 0;\n    case \"MON\" -> 1;\n    default -> { yield 2; }\n};"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Conditional statements let a program branch dynamically based on boolean expressions evaluated at runtime. Conditions are checked top-to-bottom, and only the first matching branch executes—making branch ordering critical when ranges or overlapping conditions are involved."
+          },
+          {
+            "type": "prose",
+            "text": "Avoid deeply nested if/else pyramids by using guard clauses (early returns) and elif/else-if chains or pattern matching (match/switch). Always test boundary values (such as 0, negative numbers, and exact thresholds like >= vs >) to confirm edge cases take the intended branch."
           },
           {
             "type": "heading",
@@ -2264,6 +2528,18 @@
           {
             "type": "prose",
             "text": "break exits, continue skips an iteration, labels control nested loops."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Loops automate repetitive computation over ranges, collections, or until a termination condition becomes false. Count-controlled loops (for) are ideal when the number of steps or items is known, while condition-controlled loops (while) handle sentinel-driven input or convergence algorithms."
+          },
+          {
+            "type": "prose",
+            "text": "The two classic loop bugs are off-by-one errors (stopping one element too early or late) and infinite loops caused by forgetting to update the loop variable inside a while block. Keep loop bodies focused, use break/continue sparingly, and trace small inputs (0, 1, and 2 iterations) by hand."
           },
           {
             "type": "heading",
@@ -2374,6 +2650,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
+          },
+          {
+            "type": "heading",
             "text": "More example: Find the maximum in an array"
           },
           {
@@ -2461,6 +2749,18 @@
           {
             "type": "code",
             "text": "String s = \"Java Programming\";\nSystem.out.println(s.length() + \" \" + s.charAt(0) + \" \" + s.substring(5));\nSystem.out.println(s.toUpperCase() + s.indexOf(\"Pro\") + s.contains(\"gram\"));\nSystem.out.println(String.join(\"-\", \"a\", \"b\", \"c\") + \" \" + s.split(\" \").length);\nSystem.out.println(\"abc\".equals(\"abc\") + \" \" + \"a\".compareTo(\"b\"));\nStringBuilder sb = new StringBuilder();\nsb.append(\"Hi\").append(' ').append(5).reverse();\nSystem.out.println(sb);\nSystem.out.printf(\"%s scored %.1f%n\", \"Asha\", 92.456);\nString text = \"\"\"\n    Text block (Java 15+)\n    \"\"\";"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           },
           {
             "type": "heading",
@@ -2554,6 +2854,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
+          },
+          {
+            "type": "heading",
             "text": "More example: Method overloading"
           },
           {
@@ -2644,6 +2956,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
+          },
+          {
+            "type": "heading",
             "text": "More example: A Rectangle class"
           },
           {
@@ -2727,6 +3051,18 @@
           {
             "type": "prose",
             "text": "Modifier Class Package Subclass World private yes no no no (default) yes yes no no protected yes yes yes no public yes yes yes yes Make fields private and expose them through methods. A package (package com.app.model;) groups classes; use import java.util.List; to use classes from other packages. Immutable classes use final fields and no setters."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Conditional statements let a program branch dynamically based on boolean expressions evaluated at runtime. Conditions are checked top-to-bottom, and only the first matching branch executes—making branch ordering critical when ranges or overlapping conditions are involved."
+          },
+          {
+            "type": "prose",
+            "text": "Avoid deeply nested if/else pyramids by using guard clauses (early returns) and elif/else-if chains or pattern matching (match/switch). Always test boundary values (such as 0, negative numbers, and exact thresholds like >= vs >) to confirm edge cases take the intended branch."
           },
           {
             "type": "heading",
@@ -2833,6 +3169,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Java organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: Constructor chaining with super"
           },
           {
@@ -2920,6 +3268,18 @@
           {
             "type": "prose",
             "text": "A class can implement many interfaces. Use an abstract class for shared state and partial behaviour; use an interface for a capability contract. Enums (enum Day { MON, TUE }) define fixed sets of constants and can have fields and methods."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Java organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           },
           {
             "type": "heading",
@@ -3017,6 +3377,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Exception and error-handling mechanisms separate normal execution flow from recovery logic when unexpected inputs, missing files, or division-by-zero conditions occur. Catching specific error types lets a program recover gracefully or report actionable diagnostics instead of crashing."
+          },
+          {
+            "type": "prose",
+            "text": "Never swallow errors silently with bare catch-all handlers—log or handle only the specific exceptions you expect, and validate untrusted user input at program boundaries. Cleanup logic (finally blocks, RAII, or defer) guarantees resources like files and sockets are always released."
+          },
+          {
+            "type": "heading",
             "text": "More example: Custom checked exception"
           },
           {
@@ -3104,6 +3476,18 @@
           {
             "type": "prose",
             "text": "Interface Common classes Notes List ArrayList, LinkedList ordered, duplicates allowed Set HashSet, LinkedHashSet, TreeSet unique elements Map HashMap, LinkedHashMap, TreeMap key-value pairs Queue / Deque ArrayDeque, PriorityQueue FIFO, stack, priorities Override equals() and hashCode() together for custom keys. Use Comparable or a Comparator for sorting."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
           },
           {
             "type": "heading",
@@ -3197,6 +3581,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Java, mastering 'Generics' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Generics', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: A generic pair class"
           },
           {
@@ -3284,6 +3680,18 @@
           {
             "type": "prose",
             "text": "A functional interface has exactly one abstract method (Runnable, Function<T,R>, Predicate<T>, Consumer<T>, Supplier<T>). Streams are pipelines: source, intermediate operations (filter, map, sorted), terminal operation (collect, forEach, reduce)."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
           },
           {
             "type": "heading",
@@ -3377,6 +3785,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Java organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: Reading all lines with NIO"
           },
           {
@@ -3464,6 +3884,18 @@
           {
             "type": "prose",
             "text": "Concepts: race conditions, synchronized, volatile, locks (ReentrantLock), atomic classes (AtomicInteger), thread-safe collections (ConcurrentHashMap), deadlock. Java 21 adds lightweight virtual threads."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Java organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           },
           {
             "type": "heading",
@@ -3557,6 +3989,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Java, mastering 'Modern Java Features' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Modern Java Features', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: A record with validation"
           },
           {
@@ -3640,6 +4084,18 @@
           {
             "type": "prose",
             "text": "• Build tools: Maven or Gradle; testing with JUnit 5 and Mockito. • Frameworks: Spring Boot (web and services), Hibernate/JPA (databases), Android SDK, JavaFX (desktop UI). • JDBC connects to databases: DriverManager.getConnection(url, user, pw), PreparedStatement to avoid SQL injection. • Style: classes in PascalCase, methods and variables in camelCase, constants in UPPER_SNAKE. • Prefer interfaces, immutability, small methods; avoid raw types and catching Exception blindly. • Practice: library management, bank system, REST API with Spring Boot, chat app with sockets."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Java, mastering 'Tools, Build and Best Practices' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Tools, Build and Best Practices', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -3751,6 +4207,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Every C program follows a predictable execution lifecycle: source code is parsed into tokens and syntax trees, checked for structural rules, and then either compiled to machine/bytecode or interpreted line by line. Understanding how your environment locates files, resolves imports, and reports line-numbered errors saves hours of debugging later."
+          },
+          {
+            "type": "prose",
+            "text": "In real-world projects, clean project structure, meaningful comments, and consistent formatting (such as 4-space indentation in Python or standard brace style in C-family languages) make code readable for teammates. Always verify your runtime version and run a small sanity check before adding complex logic."
+          },
+          {
+            "type": "heading",
             "text": "More example: Compile with warnings and debug info"
           },
           {
@@ -3838,6 +4306,18 @@
           {
             "type": "prose",
             "text": "• #include copies a header (declarations) into your file. • main is the entry point; returning 0 means success. • Statements end with ;; blocks use { }; comments are // line or /* block */."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
           },
           {
             "type": "heading",
@@ -3932,6 +4412,18 @@
           {
             "type": "prose",
             "text": "Variables must be declared before use. Uninitialised local variables hold garbage values. Use <stdint.h> for fixed sizes (int32_t, uint8_t) and <stdbool.h> for bool."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           },
           {
             "type": "heading",
@@ -4038,6 +4530,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In C, mastering 'Input and Output' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Input and Output', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: Reading a full line safely"
           },
           {
@@ -4137,6 +4641,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Operators combine variables and literals into expressions according to strict precedence and associativity rules (parentheses first, then unary/multiplicative, then additive, comparison, and logical operators). Integer division versus floating-point division and short-circuit evaluation in logical AND/OR are key details that affect correctness."
+          },
+          {
+            "type": "prose",
+            "text": "A frequent pitfall is confusing assignment (=) with equality comparison (==), or assuming floating-point arithmetic is exact (e.g., 0.1 + 0.2). Use parentheses whenever precedence could be misread, and guard division or modulo expressions against a zero divisor."
+          },
+          {
+            "type": "heading",
             "text": "More example: Operator precedence trap"
           },
           {
@@ -4224,6 +4740,18 @@
           {
             "type": "prose",
             "text": "Without break, switch falls through to the next case. Any non-zero value counts as true."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Conditional statements let a program branch dynamically based on boolean expressions evaluated at runtime. Conditions are checked top-to-bottom, and only the first matching branch executes—making branch ordering critical when ranges or overlapping conditions are involved."
+          },
+          {
+            "type": "prose",
+            "text": "Avoid deeply nested if/else pyramids by using guard clauses (early returns) and elif/else-if chains or pattern matching (match/switch). Always test boundary values (such as 0, negative numbers, and exact thresholds like >= vs >) to confirm edge cases take the intended branch."
           },
           {
             "type": "heading",
@@ -4330,6 +4858,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Loops automate repetitive computation over ranges, collections, or until a termination condition becomes false. Count-controlled loops (for) are ideal when the number of steps or items is known, while condition-controlled loops (while) handle sentinel-driven input or convergence algorithms."
+          },
+          {
+            "type": "prose",
+            "text": "The two classic loop bugs are off-by-one errors (stopping one element too early or late) and infinite loops caused by forgetting to update the loop variable inside a while block. Keep loop bodies focused, use break/continue sparingly, and trace small inputs (0, 1, and 2 iterations) by hand."
+          },
+          {
+            "type": "heading",
             "text": "More example: Print a number pyramid"
           },
           {
@@ -4433,6 +4973,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
+          },
+          {
+            "type": "heading",
             "text": "More example: Pass by pointer"
           },
           {
@@ -4520,6 +5072,18 @@
           {
             "type": "prose",
             "text": "Array indices start at 0 and C does no bounds checking; going out of range is undefined behaviour. Arrays decay to a pointer to the first element when passed to a function, so also pass the length."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
           },
           {
             "type": "heading",
@@ -4614,6 +5178,18 @@
           {
             "type": "prose",
             "text": "Always make sure the destination buffer is large enough. Prefer snprintf and strncpy with explicit termination over unchecked copies."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           },
           {
             "type": "heading",
@@ -4719,6 +5295,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how C organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: Swapping through pointers"
           },
           {
@@ -4806,6 +5394,18 @@
           {
             "type": "prose",
             "text": "Memory leaks (forgetting free), double free and use-after-free are the most frequent C bugs. Tools: Valgrind and AddressSanitizer (-fsanitize=address). The stack holds locals (automatic); the heap holds malloc memory (manual)."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how C organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           },
           {
             "type": "heading",
@@ -4899,6 +5499,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
+          },
+          {
+            "type": "heading",
             "text": "More example: Array of structs"
           },
           {
@@ -4986,6 +5598,18 @@
           {
             "type": "prose",
             "text": "Modes: r, w, a, plus + for update and b for binary. Functions: fgets, fputs, fread, fwrite, fseek, ftell, rewind, feof. Always check that fopen succeeded."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how C organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           },
           {
             "type": "heading",
@@ -5079,6 +5703,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how C organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: A header with an include guard"
           },
           {
@@ -5166,6 +5802,18 @@
           {
             "type": "prose",
             "text": "Common uses: flags, masks, embedded registers, fast checks such as n & (n - 1) to test powers of two. Know endianness and the difference between signed and unsigned shifts."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how C organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           },
           {
             "type": "heading",
@@ -5259,6 +5907,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
+          },
+          {
+            "type": "heading",
             "text": "More example: Count the nodes of a list"
           },
           {
@@ -5342,6 +6002,18 @@
           {
             "type": "prose",
             "text": "• Undefined behaviour: out-of-bounds access, uninitialised reads, signed overflow, dangling pointers. • Never use gets; avoid scanf(\"%s\") without a width. • Debug with gdb, print statements, Valgrind and sanitizers; compile with warnings on. • Style: consistent naming, small functions, check every return value that can fail. • Next: C++ (adds classes and templates), operating systems, embedded (Arduino, STM32), networking with sockets. • Practice: calculator, student record system, text-file word counter, custom strlen/strcpy, tiny shell."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In C, mastering 'Pitfalls, Debugging and Next Steps' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Pitfalls, Debugging and Next Steps', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -5445,6 +6117,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Every C++ program follows a predictable execution lifecycle: source code is parsed into tokens and syntax trees, checked for structural rules, and then either compiled to machine/bytecode or interpreted line by line. Understanding how your environment locates files, resolves imports, and reports line-numbered errors saves hours of debugging later."
+          },
+          {
+            "type": "prose",
+            "text": "In real-world projects, clean project structure, meaningful comments, and consistent formatting (such as 4-space indentation in Python or standard brace style in C-family languages) make code readable for teammates. Always verify your runtime version and run a small sanity check before adding complex logic."
+          },
+          {
+            "type": "heading",
             "text": "More example: Compile with a modern standard"
           },
           {
@@ -5532,6 +6216,18 @@
           {
             "type": "prose",
             "text": "cout writes, cin reads, << and >> are stream operators. using namespace std; is fine for learning; in real headers write std::cout."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Every C++ program follows a predictable execution lifecycle: source code is parsed into tokens and syntax trees, checked for structural rules, and then either compiled to machine/bytecode or interpreted line by line. Understanding how your environment locates files, resolves imports, and reports line-numbered errors saves hours of debugging later."
+          },
+          {
+            "type": "prose",
+            "text": "In real-world projects, clean project structure, meaningful comments, and consistent formatting (such as 4-space indentation in Python or standard brace style in C-family languages) make code readable for teammates. Always verify your runtime version and run a small sanity check before adding complex logic."
           },
           {
             "type": "heading",
@@ -5642,6 +6338,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
+          },
+          {
+            "type": "heading",
             "text": "More example: auto and constexpr"
           },
           {
@@ -5742,6 +6450,18 @@
           {
             "type": "prose",
             "text": "Operators mirror C: arithmetic, relational, logical, bitwise, ternary, plus :: scope, ./-> member access, new/delete, and <=> three-way comparison (C++20)."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Operators combine variables and literals into expressions according to strict precedence and associativity rules (parentheses first, then unary/multiplicative, then additive, comparison, and logical operators). Integer division versus floating-point division and short-circuit evaluation in logical AND/OR are key details that affect correctness."
+          },
+          {
+            "type": "prose",
+            "text": "A frequent pitfall is confusing assignment (=) with equality comparison (==), or assuming floating-point arithmetic is exact (e.g., 0.1 + 0.2). Use parentheses whenever precedence could be misread, and guard division or modulo expressions against a zero divisor."
           },
           {
             "type": "heading",
@@ -5848,6 +6568,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
+          },
+          {
+            "type": "heading",
             "text": "More example: Default argument and reference parameter"
           },
           {
@@ -5935,6 +6667,18 @@
           {
             "type": "prose",
             "text": "Use std::string and std::vector instead of raw char arrays and manual arrays."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           },
           {
             "type": "heading",
@@ -6032,6 +6776,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how C++ organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: unique_ptr in action"
           },
           {
@@ -6119,6 +6875,18 @@
           {
             "type": "prose",
             "text": "Access: private (default for class), protected, public. struct is the same but public by default. Split into Student.h (declaration, with #pragma once) and Student.cpp (definitions)."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
           },
           {
             "type": "heading",
@@ -6212,6 +6980,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
+          },
+          {
+            "type": "heading",
             "text": "More example: Constructor and destructor order"
           },
           {
@@ -6299,6 +7079,18 @@
           {
             "type": "prose",
             "text": "C++ supports multiple inheritance (use carefully; virtual inheritance solves the diamond problem). Mark overrides with override and stop further overriding with final. Slicing happens when a derived object is copied into a base object by value."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how C++ organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           },
           {
             "type": "heading",
@@ -6392,6 +7184,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Operators combine variables and literals into expressions according to strict precedence and associativity rules (parentheses first, then unary/multiplicative, then additive, comparison, and logical operators). Integer division versus floating-point division and short-circuit evaluation in logical AND/OR are key details that affect correctness."
+          },
+          {
+            "type": "prose",
+            "text": "A frequent pitfall is confusing assignment (=) with equality comparison (==), or assuming floating-point arithmetic is exact (e.g., 0.1 + 0.2). Use parentheses whenever precedence could be misread, and guard division or modulo expressions against a zero divisor."
+          },
+          {
+            "type": "heading",
             "text": "More example: Overloading operator+"
           },
           {
@@ -6479,6 +7283,18 @@
           {
             "type": "prose",
             "text": "C++20 concepts constrain templates: template <std::integral T> T twice(T x) { return x * 2; }. Variadic templates (typename... Args) and fold expressions handle any number of arguments."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In C++, mastering 'Templates (Generic Programming)' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Templates (Generic Programming)', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -6572,6 +7388,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In C++, mastering 'The Standard Template Library (STL)' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'The Standard Template Library (STL)', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: Map of vectors"
           },
           {
@@ -6655,6 +7483,18 @@
           {
             "type": "code",
             "text": "#include <algorithm>\n#include <numeric>\nvector<int> v = {5, 2, 9, 1};\nsort(v.begin(), v.end(), greater<int>());\nauto it = find(v.begin(), v.end(), 9);\nif (it != v.end()) cout << \"found at \" << it - v.begin();\nreverse(v.begin(), v.end());\nint total = accumulate(v.begin(), v.end(), 0);\nint cnt = count_if(v.begin(), v.end(), [](int x) { return x > 2; });\nauto mx = *max_element(v.begin(), v.end());\nOther staples: binary_search, lower_bound, unique, next_permutation, transform, for_each.\nC++20 ranges allow v | views::filter(...) | views::transform(...)."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In C++, mastering 'Iterators and Algorithms' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Iterators and Algorithms', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -6748,6 +7588,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
+          },
+          {
+            "type": "heading",
             "text": "More example: Sorting with a lambda"
           },
           {
@@ -6835,6 +7687,18 @@
           {
             "type": "prose",
             "text": "Catch by const reference. RAII guarantees destructors run during stack unwinding."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Exception and error-handling mechanisms separate normal execution flow from recovery logic when unexpected inputs, missing files, or division-by-zero conditions occur. Catching specific error types lets a program recover gracefully or report actionable diagnostics instead of crashing."
+          },
+          {
+            "type": "prose",
+            "text": "Never swallow errors silently with bare catch-all handlers—log or handle only the specific exceptions you expect, and validate untrusted user input at program boundaries. Cleanup logic (finally blocks, RAII, or defer) guarantees resources like files and sockets are always released."
           },
           {
             "type": "heading",
@@ -6928,6 +7792,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
+          },
+          {
+            "type": "heading",
             "text": "More example: Write and read numbers"
           },
           {
@@ -7015,6 +7891,18 @@
           {
             "type": "prose",
             "text": "Organise code as .hpp declarations and .cpp definitions; compile separately and link. CMake is the standard build tool; Conan and vcpkg manage libraries. C++20 modules (import std;) are replacing headers over time."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In C++, mastering 'Namespaces, Headers and Build Systems' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Namespaces, Headers and Build Systems', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -7108,6 +7996,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In C++, mastering 'Modern C++ and Move Semantics' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Modern C++ and Move Semantics', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: Move instead of copy"
           },
           {
@@ -7198,6 +8098,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how C++ organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: A mutex-protected counter"
           },
           {
@@ -7281,6 +8193,18 @@
           {
             "type": "prose",
             "text": "• Prefer the standard library, value semantics, const, and RAII; avoid raw new, delete and C-style arrays. • Use sanitizers (-fsanitize=address,undefined), static analysis (clang-tidy) and unit tests (GoogleTest, Catch2). • Follow the C++ Core Guidelines; keep headers lean; avoid using namespace std; in headers. • Practice: bank system with classes, matrix library with templates, text-adventure game, LRU cache, competitive programming with STL. • Next: Qt or SFML for GUI and games, Unreal Engine, embedded systems, high-performance computing."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In C++, mastering 'Best Practices and Next Steps' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Best Practices and Next Steps', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -7388,6 +8312,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Every JavaScript program follows a predictable execution lifecycle: source code is parsed into tokens and syntax trees, checked for structural rules, and then either compiled to machine/bytecode or interpreted line by line. Understanding how your environment locates files, resolves imports, and reports line-numbered errors saves hours of debugging later."
+          },
+          {
+            "type": "prose",
+            "text": "In real-world projects, clean project structure, meaningful comments, and consistent formatting (such as 4-space indentation in Python or standard brace style in C-family languages) make code readable for teammates. Always verify your runtime version and run a small sanity check before adding complex logic."
+          },
+          {
+            "type": "heading",
             "text": "More example: Running JavaScript in the browser"
           },
           {
@@ -7475,6 +8411,18 @@
           {
             "type": "prose",
             "text": "Prefer const, use let when reassigning. Variables declared with let and const exist in the temporal dead zone until their line runs; var and function declarations are hoisted. Names are case-sensitive, conventionally camelCase."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           },
           {
             "type": "heading",
@@ -7585,6 +8533,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
+          },
+          {
+            "type": "heading",
             "text": "More example: Type checks and conversions"
           },
           {
@@ -7688,6 +8648,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Operators combine variables and literals into expressions according to strict precedence and associativity rules (parentheses first, then unary/multiplicative, then additive, comparison, and logical operators). Integer division versus floating-point division and short-circuit evaluation in logical AND/OR are key details that affect correctness."
+          },
+          {
+            "type": "prose",
+            "text": "A frequent pitfall is confusing assignment (=) with equality comparison (==), or assuming floating-point arithmetic is exact (e.g., 0.1 + 0.2). Use parentheses whenever precedence could be misread, and guard division or modulo expressions against a zero divisor."
+          },
+          {
+            "type": "heading",
             "text": "More example: Safe access with ?. and ??"
           },
           {
@@ -7775,6 +8747,18 @@
           {
             "type": "prose",
             "text": "break and continue work as in other languages. Use for...of for arrays and iterables, not for...in."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Conditional statements let a program branch dynamically based on boolean expressions evaluated at runtime. Conditions are checked top-to-bottom, and only the first matching branch executes—making branch ordering critical when ranges or overlapping conditions are involved."
+          },
+          {
+            "type": "prose",
+            "text": "Avoid deeply nested if/else pyramids by using guard clauses (early returns) and elif/else-if chains or pattern matching (match/switch). Always test boundary values (such as 0, negative numbers, and exact thresholds like >= vs >) to confirm edge cases take the intended branch."
           },
           {
             "type": "heading",
@@ -7897,6 +8881,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
+          },
+          {
+            "type": "heading",
             "text": "More example: A closure-based counter factory"
           },
           {
@@ -7984,6 +8980,18 @@
           {
             "type": "prose",
             "text": "sort() mutates the array and compares as strings by default. Newer immutable versions: toSorted, toReversed, with, at(-1) for the last item."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
           },
           {
             "type": "heading",
@@ -8081,6 +9089,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
+          },
+          {
+            "type": "heading",
             "text": "More example: Counting with an object"
           },
           {
@@ -8167,6 +9187,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
+          },
+          {
+            "type": "heading",
             "text": "More example: Formatting values"
           },
           {
@@ -8250,6 +9282,18 @@
           {
             "type": "code",
             "text": "const [first, , third = 0, ...others] = [1, 2, 3, 4, 5];\nconst { name, address: { city } = {}, ...rest } = { name: \"A\", address: { city: \"X\" }, z: 1 };\nfunction show({ id, title = \"none\" }) { console.log(id, title); }\nlet a = 1, b = 2; [a, b] = [b, a];                 // swap\nconst merged = [...[1, 2], ...[3]]; const o = { ...{ x: 1 }, y: 2 };\nMath.max(...[4, 8, 1]);"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
           },
           {
             "type": "heading",
@@ -8340,6 +9384,18 @@
           {
             "type": "prose",
             "text": "Under the hood, JavaScript uses prototype-based inheritance: objects link to a prototype (Object.getPrototypeOf(d)), and class is syntax over that system. Methods are shared through the prototype chain."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how JavaScript organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           },
           {
             "type": "heading",
@@ -8446,6 +9502,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how JavaScript organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: Named and default exports"
           },
           {
@@ -8540,6 +9608,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how JavaScript organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: Run promises in parallel"
           },
           {
@@ -8630,6 +9710,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Exception and error-handling mechanisms separate normal execution flow from recovery logic when unexpected inputs, missing files, or division-by-zero conditions occur. Catching specific error types lets a program recover gracefully or report actionable diagnostics instead of crashing."
+          },
+          {
+            "type": "prose",
+            "text": "Never swallow errors silently with bare catch-all handlers—log or handle only the specific exceptions you expect, and validate untrusted user input at program boundaries. Cleanup logic (finally blocks, RAII, or defer) guarantees resources like files and sockets are always released."
+          },
+          {
+            "type": "heading",
             "text": "More example: Custom error class"
           },
           {
@@ -8717,6 +9809,18 @@
           {
             "type": "prose",
             "text": "Selectors: getElementById, querySelector, querySelectorAll. Change content with textContent (safe) rather than innerHTML with untrusted text. Modify styles with element.style or class toggles; read and write attributes with getAttribute and setAttribute."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In JavaScript, mastering 'The DOM (Browser Pages)' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'The DOM (Browser Pages)', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -8814,6 +9918,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In JavaScript, mastering 'Events' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Events', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: Event delegation"
           },
           {
@@ -8904,6 +10020,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In JavaScript, mastering 'Fetch, JSON and Browser Storage' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Fetch, JSON and Browser Storage', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: Fetch with error handling"
           },
           {
@@ -8987,6 +10115,18 @@
           {
             "type": "code",
             "text": "const m = new Map([[\"a\", 1]]); m.set({ k: 1 }, \"any key type\");\nconst s = new Set([1, 2, 2, 3]);                 // unique values\nconst wm = new WeakMap();                        // keys must be objects, no leaks\nfunction* ids() { let i = 0; while (true) yield i++; }\nconst g = ids(); g.next().value;                 // 0\nconst range = { *[Symbol.iterator]() { yield 1; yield 2; } };\nconsole.log([...range]);"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
           },
           {
             "type": "heading",
@@ -9084,6 +10224,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In JavaScript, mastering 'Modern Features and Tooling' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Modern Features and Tooling', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: Using the array at and flatMap helpers"
           },
           {
@@ -9171,6 +10323,18 @@
           {
             "type": "prose",
             "text": "Node modules: fs, path, http, crypto, events, stream, os. Streams process large data in chunks; EventEmitter powers many APIs."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In JavaScript, mastering 'Node.js Basics' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Node.js Basics', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -9270,6 +10434,18 @@
           {
             "type": "prose",
             "text": "• Use const and let, ===, strict mode (\"use strict\"; modules are strict by default), small pure functions and clear names. • Never trust user input: escape output, avoid eval, validate on the server, and beware XSS and CSRF. • Understand performance: avoid blocking the main thread, debounce events, lazy-load code. • Learn TypeScript next for type safety on larger projects. • Practice: to-do app with local storage, weather app with fetch, quiz game, markdown previewer, REST API with Express."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In JavaScript, mastering 'Best Practices and Next Steps' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Best Practices and Next Steps', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -9373,6 +10549,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Every TypeScript program follows a predictable execution lifecycle: source code is parsed into tokens and syntax trees, checked for structural rules, and then either compiled to machine/bytecode or interpreted line by line. Understanding how your environment locates files, resolves imports, and reports line-numbered errors saves hours of debugging later."
+          },
+          {
+            "type": "prose",
+            "text": "In real-world projects, clean project structure, meaningful comments, and consistent formatting (such as 4-space indentation in Python or standard brace style in C-family languages) make code readable for teammates. Always verify your runtime version and run a small sanity check before adding complex logic."
+          },
+          {
+            "type": "heading",
             "text": "More example: Catching a type error"
           },
           {
@@ -9468,6 +10656,18 @@
           {
             "type": "code",
             "text": "let count = 5;               // inferred number\nconst lang = \"ts\";           // inferred literal type \"ts\"\ncount = \"x\";                 // Error: string is not assignable to number"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           },
           {
             "type": "heading",
@@ -9574,6 +10774,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
+          },
+          {
+            "type": "heading",
             "text": "More example: Tuples and readonly arrays"
           },
           {
@@ -9657,6 +10869,18 @@
           {
             "type": "code",
             "text": "function add(a: number, b: number): number { return a + b; }\nconst mul = (a: number, b: number): number => a * b;\nfunction greet(name: string, greeting = \"Hello\", suffix?: string): string {\n  return `${greeting}, ${name}${suffix ?? \"\"}`;\n}\nfunction sum(...nums: number[]): number { return nums.reduce((t, n) => t + n, 0); }\ntype Op = (x: number, y: number) => number;      // function type\nconst sub: Op = (x, y) => x - y;\nfunction parse(x: string): number;               // overloads\nfunction parse(x: number): string;\nfunction parse(x: any): any { return typeof x === \"string\" ? +x : String(x); }\nfunction show(this: { n: string }) { return this.n; }   // typed this"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
           },
           {
             "type": "heading",
@@ -9747,6 +10971,18 @@
           {
             "type": "prose",
             "text": "interface vs type: both describe shapes. Interfaces can be extended and merged (declaration merging); type aliases can also name unions, tuples and mapped types. TypeScript uses structural typing: if an object has the right shape, it fits the type, regardless of its name."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
           },
           {
             "type": "heading",
@@ -9850,6 +11086,18 @@
           {
             "type": "prose",
             "text": "Operator Meaning A | B a value of type A or B A & B a value that is both A and B keyof T union of T's property names typeof x the type of the value x"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how TypeScript organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           },
           {
             "type": "heading",
@@ -9960,6 +11208,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In TypeScript, mastering 'Narrowing and Type Guards' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Narrowing and Type Guards', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: A custom type guard"
           },
           {
@@ -10063,6 +11323,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how TypeScript organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: Parameter properties"
           },
           {
@@ -10153,6 +11425,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In TypeScript, mastering 'Generics' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Generics', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: A generic function with a constraint"
           },
           {
@@ -10236,6 +11520,18 @@
           {
             "type": "code",
             "text": "interface Todo { id: number; title: string; done: boolean }\ntype A = Partial<Todo>;                 // all optional\ntype B = Required<Todo>;                // all required\ntype C = Readonly<Todo>;                // all readonly\ntype D = Pick<Todo, \"id\" | \"title\">;\ntype E = Omit<Todo, \"done\">;\ntype F = Record<string, number>;        // object with string keys, number values\ntype G = Exclude<\"a\" | \"b\" | \"c\", \"a\">; // \"b\" | \"c\"\ntype H = Extract<string | number, number>;\ntype I = NonNullable<string | null | undefined>;\ntype J = ReturnType<typeof Math.max>;   // number\ntype K = Parameters<(a: number, b: string) => void>;   // [number, string]\ntype L = Awaited<Promise<string>>;      // string"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In TypeScript, mastering 'Utility Types' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Utility Types', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -10342,6 +11638,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Conditional statements let a program branch dynamically based on boolean expressions evaluated at runtime. Conditions are checked top-to-bottom, and only the first matching branch executes—making branch ordering critical when ranges or overlapping conditions are involved."
+          },
+          {
+            "type": "prose",
+            "text": "Avoid deeply nested if/else pyramids by using guard clauses (early returns) and elif/else-if chains or pattern matching (match/switch). Always test boundary values (such as 0, negative numbers, and exact thresholds like >= vs >) to confirm edge cases take the intended branch."
+          },
+          {
+            "type": "heading",
             "text": "More example: A mapped type that makes fields nullable"
           },
           {
@@ -10445,6 +11753,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how TypeScript organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
+          },
+          {
+            "type": "heading",
             "text": "More example: Type-only imports"
           },
           {
@@ -10532,6 +11852,18 @@
           {
             "type": "prose",
             "text": "Compile-time types do not validate data at run time. Validate external data (APIs, forms, JSON) with a runtime library such as Zod, Valibot or io-ts, then infer the type from the schema."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Exception and error-handling mechanisms separate normal execution flow from recovery logic when unexpected inputs, missing files, or division-by-zero conditions occur. Catching specific error types lets a program recover gracefully or report actionable diagnostics instead of crashing."
+          },
+          {
+            "type": "prose",
+            "text": "Never swallow errors silently with bare catch-all handlers—log or handle only the specific exceptions you expect, and validate untrusted user input at program boundaries. Cleanup logic (finally blocks, RAII, or defer) guarantees resources like files and sockets are always released."
           },
           {
             "type": "heading",
@@ -10625,6 +11957,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In TypeScript, mastering 'Configuring the Compiler (tsconfig.json)' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Configuring the Compiler (tsconfig.json)', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: A strict tsconfig"
           },
           {
@@ -10712,6 +12056,18 @@
           {
             "type": "prose",
             "text": "Tools: ESLint with typescript-eslint, Prettier, Vitest or Jest for tests, tsc --noEmit in CI."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In TypeScript, mastering 'TypeScript in Practice: Node, Browser and React' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'TypeScript in Practice: Node, Browser and React', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -10814,6 +12170,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In TypeScript, mastering 'Decorators and Advanced Topics' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Decorators and Advanced Topics', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
+          },
+          {
+            "type": "heading",
             "text": "More example: satisfies keeps the exact type"
           },
           {
@@ -10897,6 +12265,18 @@
           {
             "type": "prose",
             "text": "• Turn on strict mode; avoid any (use unknown and narrow); prefer readonly, unions and discriminated unions. • Let inference work; annotate public function signatures; export types next to the code that uses them. • Do not use type assertions (as) to silence errors; fix the model instead. • Migrate JavaScript gradually: rename files to .ts, set allowJs, add types file by file. • Practice: typed to-do app, a fetch wrapper with generics, a Redux-style reducer with discriminated unions, a REST API with Express and Zod."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In TypeScript, mastering 'Best Practices and Next Steps' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Best Practices and Next Steps', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           },
           {
             "type": "heading",
@@ -11005,6 +12385,18 @@
           {
             "type": "code",
             "text": "go version\nmkdir greet && cd greet\ngo mod init example.com/greet\n// main.go\npackage main\nimport \"fmt\"\nfunc main() {\n    fmt.Println(\"Hello from Go!\")\n}\ngo run .          // prints: Hello from Go!"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Every Go program follows a predictable execution lifecycle: source code is parsed into tokens and syntax trees, checked for structural rules, and then either compiled to machine/bytecode or interpreted line by line. Understanding how your environment locates files, resolves imports, and reports line-numbered errors saves hours of debugging later."
+          },
+          {
+            "type": "prose",
+            "text": "In real-world projects, clean project structure, meaningful comments, and consistent formatting (such as 4-space indentation in Python or standard brace style in C-family languages) make code readable for teammates. Always verify your runtime version and run a small sanity check before adding complex logic."
           }
         ],
         "questions": [
@@ -11095,6 +12487,18 @@
           {
             "type": "code",
             "text": "package main\nimport (\n    \"fmt\"\n    \"os\"\n)\nfunc main() {\n    if len(os.Args) < 2 {\n        fmt.Println(\"usage: greet NAME\")\n        os.Exit(1)\n    }\n    fmt.Println(\"Hello,\", os.Args[1])\n}\n// go run . Asha     ->  Hello, Asha"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
           }
         ],
         "questions": [
@@ -11185,6 +12589,18 @@
           {
             "type": "code",
             "text": "a, b := 7, 2\nfmt.Println(a/b, float64(a)/float64(b))     // 3 3.5\nvar name string\nvar ok bool\nfmt.Printf(\"%q %v\\n\", name, ok)             // \"\" false\nconst (\n    Low = iota + 1       // 1\n    Mid                  // 2\n    High                 // 3\n)\nfmt.Println(Low, Mid, High)"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           },
           {
             "type": "heading",
@@ -11291,6 +12707,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Operators combine variables and literals into expressions according to strict precedence and associativity rules (parentheses first, then unary/multiplicative, then additive, comparison, and logical operators). Integer division versus floating-point division and short-circuit evaluation in logical AND/OR are key details that affect correctness."
+          },
+          {
+            "type": "prose",
+            "text": "A frequent pitfall is confusing assignment (=) with equality comparison (==), or assuming floating-point arithmetic is exact (e.g., 0.1 + 0.2). Use parentheses whenever precedence could be misread, and guard division or modulo expressions against a zero divisor."
+          },
+          {
+            "type": "heading",
             "text": "Interactive Input Example: Even or Odd with fmt.Scan"
           },
           {
@@ -11391,6 +12819,18 @@
           {
             "type": "code",
             "text": "total := 0\nfor n := 12345; n > 0; n /= 10 {\n    total += n % 10\n}\nfmt.Println(total)                 // 15\nfor i := 1; i <= 3; i++ {\n    fmt.Println(strings.Repeat(\"*\", i))\n}\n// *\n// **\n// ***"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Loops automate repetitive computation over ranges, collections, or until a termination condition becomes false. Count-controlled loops (for) are ideal when the number of steps or items is known, while condition-controlled loops (while) handle sentinel-driven input or convergence algorithms."
+          },
+          {
+            "type": "prose",
+            "text": "The two classic loop bugs are off-by-one errors (stopping one element too early or late) and infinite loops caused by forgetting to update the loop variable inside a while block. Keep loop bodies focused, use break/continue sparingly, and trace small inputs (0, 1, and 2 iterations) by hand."
           }
         ],
         "questions": [
@@ -11481,6 +12921,18 @@
           {
             "type": "code",
             "text": "func minMax(nums ...int) (lo, hi int) {\n    lo, hi = nums[0], nums[0]\n    for _, n := range nums {\n        if n < lo { lo = n }\n        if n > hi { hi = n }\n    }\n    return\n}\nlo, hi := minMax(4, 8, 1, 9)\nfmt.Println(lo, hi)                // 1 9"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
           }
         ],
         "questions": [
@@ -11571,6 +13023,18 @@
           {
             "type": "code",
             "text": "s := []int{10, 20, 30, 40, 50}\nt := s[1:4]\nt[0] = 99\nfmt.Println(s)                     // [10 99 30 40 50]\nfmt.Println(t, len(t), cap(t))     // [99 30 40] 3 4\nu := slices.Clone(s)               // independent copy\nu[0] = 0\nfmt.Println(s[0], u[0])            // 10 0"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
           }
         ],
         "questions": [
@@ -11661,6 +13125,18 @@
           {
             "type": "code",
             "text": "words := strings.Fields(\"go is fun and go is fast\")\nfreq := make(map[string]int)\nfor _, w := range words {\n    freq[w]++\n}\nkeys := make([]string, 0, len(freq))\nfor k := range freq {\n    keys = append(keys, k)\n}\nsort.Strings(keys)\nfor _, k := range keys {\n    fmt.Println(k, freq[k])        // and 1, fast 1, fun 1, go 2, is 2\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
           }
         ],
         "questions": [
@@ -11751,6 +13227,18 @@
           {
             "type": "code",
             "text": "word := \"héllo\"\nfmt.Println(len(word), utf8.RuneCountInString(word))   // 6 5\nr := []rune(word)\nfor i, j := 0, len(r)-1; i < j; i, j = i+1, j-1 {\n    r[i], r[j] = r[j], r[i]\n}\nfmt.Println(string(r))                                  // olléh\nfmt.Printf(\"%-8s|%5.1f|%03d\\n\", \"go\", 3.14159, 7)\n// go      |  3.1|007"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           }
         ],
         "questions": [
@@ -11841,6 +13329,18 @@
           {
             "type": "code",
             "text": "type Account struct {\n    Owner   string\n    Balance float64\n}\nfunc (a *Account) Deposit(n float64) { a.Balance += n }\nfunc (a *Account) Withdraw(n float64) error {\n    if n > a.Balance {\n        return errors.New(\"insufficient funds\")\n    }\n    a.Balance -= n\n    return nil\n}\nacc := Account{Owner: \"Asha\"}\nacc.Deposit(500)\nif err := acc.Withdraw(800); err != nil {\n    fmt.Println(err)               // insufficient funds\n}\nfmt.Println(acc.Balance)           // 500"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
           }
         ],
         "questions": [
@@ -11931,6 +13431,18 @@
           {
             "type": "code",
             "text": "func swap(a, b *int) { *a, *b = *b, *a }\nx, y := 3, 8\nswap(&x, &y)\nfmt.Println(x, y)                  // 8 3\ntype Node struct {\n    Val  int\n    Next *Node\n}\nhead := &Node{1, &Node{2, &Node{3, nil}}}\nfor n := head; n != nil; n = n.Next {\n    fmt.Println(n.Val)             // 1 2 3\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Go organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -12029,6 +13541,18 @@
           {
             "type": "code",
             "text": "type Shape interface{ Area() float64 }\ntype Circle struct{ R float64 }\ntype Square struct{ S float64 }\nfunc (c Circle) Area() float64 { return 3.14159 * c.R * c.R }\nfunc (s Square) Area() float64 { return s.S * s.S }\nshapes := []Shape{Circle{1}, Square{2}}\ntotal := 0.0\nfor _, s := range shapes {\n    total += s.Area()\n}\nfmt.Printf(\"%.2f\\n\", total)        // 7.14"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Go organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -12119,6 +13643,18 @@
           {
             "type": "code",
             "text": "var ErrEmpty = errors.New(\"empty name\")\nfunc greet(name string) (string, error) {\n    if name == \"\" {\n        return \"\", ErrEmpty\n    }\n    return \"Hi \" + name, nil\n}\n_, err := greet(\"\")\nif errors.Is(err, ErrEmpty) {\n    fmt.Println(\"error:\", err)     // error: empty name\n}\nfunc safeDiv(a, b int) (res int, err error) {\n    defer func() {\n        if r := recover(); r != nil {\n            err = fmt.Errorf(\"recovered: %v\", r)\n        }\n    }()\n    return a / b, nil\n}\nfmt.Println(safeDiv(1, 0))   // 0 recovered: runtime error: integer divide by zero"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Exception and error-handling mechanisms separate normal execution flow from recovery logic when unexpected inputs, missing files, or division-by-zero conditions occur. Catching specific error types lets a program recover gracefully or report actionable diagnostics instead of crashing."
+          },
+          {
+            "type": "prose",
+            "text": "Never swallow errors silently with bare catch-all handlers—log or handle only the specific exceptions you expect, and validate untrusted user input at program boundaries. Cleanup logic (finally blocks, RAII, or defer) guarantees resources like files and sockets are always released."
           }
         ],
         "questions": [
@@ -12213,6 +13749,18 @@
           {
             "type": "code",
             "text": "func Filter[T any](xs []T, keep func(T) bool) []T {\n    var out []T\n    for _, x := range xs {\n        if keep(x) {\n            out = append(out, x)\n        }\n    }\n    return out\n}\nevens := Filter([]int{1, 2, 3, 4, 5, 6}, func(n int) bool { return n%2 == 0 })\nfmt.Println(evens)                 // [2 4 6]\nfunc MaxOf[T cmp.Ordered](a, b T) T {\n    if a > b { return a }\n    return b\n}\nfmt.Println(MaxOf(3, 9), MaxOf(\"apple\", \"pear\"))   // 9 pear"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Go, mastering 'Generics' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Generics', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           }
         ],
         "questions": [
@@ -12303,6 +13851,18 @@
           {
             "type": "code",
             "text": "func square(n int, out chan<- int) {\n    out <- n * n\n}\nfunc main() {\n    ch := make(chan int)\n    for i := 1; i <= 3; i++ {\n        go square(i, ch)\n    }\n    sum := 0\n    for i := 0; i < 3; i++ {\n        sum += <-ch\n    }\n    fmt.Println(sum)               // 14\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Go, mastering 'Goroutines and Channels' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Goroutines and Channels', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           }
         ],
         "questions": [
@@ -12393,6 +13953,18 @@
           {
             "type": "code",
             "text": "var wg sync.WaitGroup\nvar mu sync.Mutex\ncount := 0\nfor i := 0; i < 100; i++ {\n    wg.Add(1)\n    go func() {\n        defer wg.Done()\n        mu.Lock()\n        count++\n        mu.Unlock()\n    }()\n}\nwg.Wait()\nfmt.Println(count)                 // 100\nctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)\ndefer cancel()\nselect {\ncase <-time.After(time.Second):\n    fmt.Println(\"slow\")\ncase <-ctx.Done():\n    fmt.Println(ctx.Err())         // context deadline exceeded\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Go organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -12487,6 +14059,18 @@
           {
             "type": "code",
             "text": "type Book struct {\n    Title string `json:\"title\"`\n    Pages int    `json:\"pages\"`\n}\nbooks := []Book{{\"Go Basics\", 200}, {\"Rust Notes\", 150}}\nb, _ := json.MarshalIndent(books, \"\", \"  \")\nos.WriteFile(\"books.json\", b, 0644)\ndata, _ := os.ReadFile(\"books.json\")\nvar back []Book\njson.Unmarshal(data, &back)\nfmt.Println(len(back), back[0].Title)      // 2 Go Basics"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Go organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -12577,6 +14161,18 @@
           {
             "type": "code",
             "text": "mux := http.NewServeMux()\nmux.HandleFunc(\"GET /health\", func(w http.ResponseWriter, r *http.Request) {\n    fmt.Fprintln(w, \"ok\")\n})\nmux.HandleFunc(\"POST /add\", func(w http.ResponseWriter, r *http.Request) {\n    var in struct{ A, B int }\n    if err := json.NewDecoder(r.Body).Decode(&in); err != nil {\n        http.Error(w, \"bad json\", http.StatusBadRequest)\n        return\n    }\n    json.NewEncoder(w).Encode(map[string]int{\"sum\": in.A + in.B})\n})\nlog.Fatal(http.ListenAndServe(\":8080\", mux))\n// curl -X POST -d '{\"A\":2,\"B\":3}' localhost:8080/add   ->   {\"sum\":5}"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Go, mastering 'Building a Web Server' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Building a Web Server', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           }
         ],
         "questions": [
@@ -12671,6 +14267,18 @@
           {
             "type": "code",
             "text": "// strutil/strutil.go\npackage strutil\nfunc Reverse(s string) string {\n    r := []rune(s)\n    for i, j := 0, len(r)-1; i < j; i, j = i+1, j-1 {\n        r[i], r[j] = r[j], r[i]\n    }\n    return string(r)\n}\n// strutil/strutil_test.go\npackage strutil\nimport \"testing\"\nfunc TestReverse(t *testing.T) {\n    tests := []struct{ in, want string }{{\"abc\", \"cba\"}, {\"\", \"\"}, {\"a\", \"a\"}}\n    for _, tc := range tests {\n        if got := Reverse(tc.in); got != tc.want {\n            t.Errorf(\"Reverse(%q) = %q, want %q\", tc.in, got, tc.want)\n        }\n    }\n}\n// run with: go test ./..."
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Go organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -12765,6 +14373,18 @@
           {
             "type": "code",
             "text": "func readConfig(path string) ([]byte, error) {\n    data, err := os.ReadFile(path)\n    if err != nil {\n        return nil, fmt.Errorf(\"read config %q: %w\", path, err)\n    }\n    return data, nil\n}\n// the caller can still test the original cause:\nif _, err := readConfig(\"app.cfg\"); errors.Is(err, os.ErrNotExist) {\n    fmt.Println(\"config file is missing\")\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Go, mastering 'Best Practices and Next Steps' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Best Practices and Next Steps', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           }
         ],
         "questions": [
@@ -12865,6 +14485,18 @@
           {
             "type": "code",
             "text": "cargo new hello\ncd hello\ncargo run                  // compiles, then prints: Hello, world!\ncargo build --release      // optimised binary in target/release"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Every Rust program follows a predictable execution lifecycle: source code is parsed into tokens and syntax trees, checked for structural rules, and then either compiled to machine/bytecode or interpreted line by line. Understanding how your environment locates files, resolves imports, and reports line-numbered errors saves hours of debugging later."
+          },
+          {
+            "type": "prose",
+            "text": "In real-world projects, clean project structure, meaningful comments, and consistent formatting (such as 4-space indentation in Python or standard brace style in C-family languages) make code readable for teammates. Always verify your runtime version and run a small sanity check before adding complex logic."
           }
         ],
         "questions": [
@@ -12955,6 +14587,18 @@
           {
             "type": "code",
             "text": "fn main() {\n    let name = \"Asha\";\n    let college = \"BMSIT\";\n    println!(\"Name: {name}\");\n    println!(\"College: {college}\");\n    println!(\"2 + 3 = {}\", 2 + 3);\n    println!(\"{:?}\", (1, \"a\"));        // (1, \"a\")\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Key-value maps (dictionaries, HashMaps, objects) use hashing to provide fast average-case O(1) lookup, insertion, and deletion by key rather than numeric position. Combined with structs or classes, they model real-world entities cleanly."
+          },
+          {
+            "type": "prose",
+            "text": "Accessing a missing key directly can raise a KeyError or return null/undefined. Prefer safe accessors (such as .get(key, default) or containment checks) and validate required fields before reading nested structures."
           }
         ],
         "questions": [
@@ -13045,6 +14689,18 @@
           {
             "type": "code",
             "text": "let mut score = 10;\nscore += 5;                        // same variable, changed\nlet score = score * 2;             // shadowing: a new variable (30)\nlet score = format!(\"{score} pts\"); // new type: String\nprintln!(\"{score}\");               // 30 pts"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           },
           {
             "type": "heading",
@@ -13151,6 +14807,18 @@
           },
           {
             "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
+          },
+          {
+            "type": "heading",
             "text": "Interactive Input Example: io::stdin input"
           },
           {
@@ -13247,6 +14915,18 @@
           {
             "type": "code",
             "text": "fn fizzbuzz(n: u32) -> String {\n    match (n % 3, n % 5) {\n        (0, 0) => \"FizzBuzz\".to_string(),\n        (0, _) => \"Fizz\".to_string(),\n        (_, 0) => \"Buzz\".to_string(),\n        _ => n.to_string(),\n    }\n}\nfor n in 1..=5 {\n    println!(\"{}\", fizzbuzz(n));    // 1, 2, Fizz, 4, Buzz\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Conditional statements let a program branch dynamically based on boolean expressions evaluated at runtime. Conditions are checked top-to-bottom, and only the first matching branch executes—making branch ordering critical when ranges or overlapping conditions are involved."
+          },
+          {
+            "type": "prose",
+            "text": "Avoid deeply nested if/else pyramids by using guard clauses (early returns) and elif/else-if chains or pattern matching (match/switch). Always test boundary values (such as 0, negative numbers, and exact thresholds like >= vs >) to confirm edge cases take the intended branch."
           },
           {
             "type": "heading",
@@ -13350,6 +15030,18 @@
           {
             "type": "code",
             "text": "fn is_prime(n: u32) -> bool {\n    if n < 2 {\n        return false;\n    }\n    (2..n).all(|d| n % d != 0)\n}\nfn stats(v: &[i32]) -> (i32, i32, f64) {\n    let min = *v.iter().min().unwrap();\n    let max = *v.iter().max().unwrap();\n    let avg = v.iter().sum::<i32>() as f64 / v.len() as f64;\n    (min, max, avg)\n}\nprintln!(\"{} {}\", is_prime(7), is_prime(9));   // true false\nprintln!(\"{:?}\", stats(&[4, 8, 6]));           // (4, 8, 6.0)"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Operators combine variables and literals into expressions according to strict precedence and associativity rules (parentheses first, then unary/multiplicative, then additive, comparison, and logical operators). Integer division versus floating-point division and short-circuit evaluation in logical AND/OR are key details that affect correctness."
+          },
+          {
+            "type": "prose",
+            "text": "A frequent pitfall is confusing assignment (=) with equality comparison (==), or assuming floating-point arithmetic is exact (e.g., 0.1 + 0.2). Use parentheses whenever precedence could be misread, and guard division or modulo expressions against a zero divisor."
           }
         ],
         "questions": [
@@ -13444,6 +15136,18 @@
           {
             "type": "code",
             "text": "fn takes(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let a = String::from(\"hello\");\n    let b = a.clone();             // explicit deep copy\n    let n = takes(a);              // a is moved into takes\n    println!(\"{n} {b}\");           // 5 hello\n    // println!(\"{a}\");            // error: borrow of moved value\n    let x = 5;\n    let y = x;                     // i32 is Copy\n    println!(\"{x} {y}\");           // 5 5\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Rust organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -13534,6 +15238,18 @@
           {
             "type": "code",
             "text": "fn longest_word(s: &str) -> &str {\n    s.split_whitespace().max_by_key(|w| w.len()).unwrap_or(\"\")\n}\nfn add_exclaim(s: &mut String) {\n    s.push('!');\n}\nfn main() {\n    let mut text = String::from(\"borrowing is fun\");\n    println!(\"{}\", longest_word(&text));   // borrowing\n    add_exclaim(&mut text);\n    println!(\"{text}\");                    // borrowing is fun!\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Rust organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -13624,6 +15340,18 @@
           {
             "type": "code",
             "text": "let s = String::from(\"hello world\");\nlet first = s.split_whitespace().next().unwrap();\nprintln!(\"{first}\");                         // hello\nprintln!(\"{}\", s.to_uppercase());            // HELLO WORLD\nlet rev: String = \"héllo\".chars().rev().collect();\nprintln!(\"{rev}\");                           // olléh\nprintln!(\"{} {}\", \"héllo\".len(), \"héllo\".chars().count());   // 6 5"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Variables bind symbolic names to values in memory, while data types define what operations are valid on those values (arithmetic on numbers, slicing/concatenation on strings, logical operations on booleans) and how much memory they occupy. Strongly or statically typed languages catch mismatches at compile time, whereas dynamically typed languages check types at runtime."
+          },
+          {
+            "type": "prose",
+            "text": "Common mistakes include mixing strings and numbers without explicit conversion (e.g., forgetting int() or parseInt() on user input), overwriting built-in names, or using vague single-letter identifiers. Choosing precise types and descriptive variable names prevents subtle bugs early."
           }
         ],
         "questions": [
@@ -13710,6 +15438,18 @@
           {
             "type": "code",
             "text": "#[derive(Debug)]\nstruct Rectangle {\n    w: f64,\n    h: f64,\n}\nimpl Rectangle {\n    fn new(w: f64, h: f64) -> Self { Self { w, h } }\n    fn area(&self) -> f64 { self.w * self.h }\n    fn can_hold(&self, o: &Rectangle) -> bool { self.w > o.w && self.h > o.h }\n    fn scale(&mut self, k: f64) { self.w *= k; self.h *= k; }\n}\nlet mut r = Rectangle::new(3.0, 4.0);\nr.scale(2.0);\nprintln!(\"{:?} {}\", r, r.area());    // Rectangle { w: 6.0, h: 8.0 } 48"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
           }
         ],
         "questions": [
@@ -13800,6 +15540,18 @@
           {
             "type": "code",
             "text": "enum Command {\n    Quit,\n    Move { x: i32, y: i32 },\n    Say(String),\n}\nfn run(c: Command) -> String {\n    match c {\n        Command::Quit => \"bye\".to_string(),\n        Command::Move { x, y } => format!(\"move to {x},{y}\"),\n        Command::Say(msg) => format!(\"say {msg}\"),\n    }\n}\nprintln!(\"{}\", run(Command::Move { x: 2, y: -1 }));   // move to 2,-1\nfn first_even(v: &[i32]) -> Option<i32> {\n    v.iter().copied().find(|n| n % 2 == 0)\n}\nprintln!(\"{:?} {:?}\", first_even(&[3, 5, 8]), first_even(&[1, 3]));   // Some(8) None"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Conditional statements let a program branch dynamically based on boolean expressions evaluated at runtime. Conditions are checked top-to-bottom, and only the first matching branch executes—making branch ordering critical when ranges or overlapping conditions are involved."
+          },
+          {
+            "type": "prose",
+            "text": "Avoid deeply nested if/else pyramids by using guard clauses (early returns) and elif/else-if chains or pattern matching (match/switch). Always test boundary values (such as 0, negative numbers, and exact thresholds like >= vs >) to confirm edge cases take the intended branch."
           }
         ],
         "questions": [
@@ -13890,6 +15642,18 @@
           {
             "type": "code",
             "text": "use std::collections::HashMap;\nlet text = \"to be or not to be\";\nlet mut freq: HashMap<&str, i32> = HashMap::new();\nfor w in text.split_whitespace() {\n    *freq.entry(w).or_insert(0) += 1;\n}\nlet mut pairs: Vec<_> = freq.into_iter().collect();\npairs.sort();\nprintln!(\"{:?}\", pairs);    // [(\"be\", 2), (\"not\", 1), (\"or\", 1), (\"to\", 2)]\nlet mut v = vec![3, 1, 3, 2, 1];\nv.sort();\nv.dedup();\nprintln!(\"{:?}\", v);        // [1, 2, 3]"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Indexed collections store ordered sequences of elements in contiguous or dynamically resized memory, enabling O(1) random access by index and iteration across items. Slices and dynamic arrays/vectors allow programs to grow, filter, and transform datasets cleanly without fixed-size limits."
+          },
+          {
+            "type": "prose",
+            "text": "Most collection bugs come from out-of-bounds indexing (accessing index len(arr) instead of len(arr) - 1, or indexing an empty list []) and mutating a collection while iterating over it. Always check collection length before indexing the first or last element."
           }
         ],
         "questions": [
@@ -13984,6 +15748,18 @@
           {
             "type": "code",
             "text": "use std::num::ParseIntError;\nfn add_strs(a: &str, b: &str) -> Result<i32, ParseIntError> {\n    let x: i32 = a.trim().parse()?;\n    let y: i32 = b.trim().parse()?;\n    Ok(x + y)\n}\nmatch add_strs(\"4\", \" 5\") {\n    Ok(n) => println!(\"{n}\"),             // 9\n    Err(e) => println!(\"error: {e}\"),\n}\nprintln!(\"{}\", add_strs(\"4\", \"x\").is_err());    // true"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Exception and error-handling mechanisms separate normal execution flow from recovery logic when unexpected inputs, missing files, or division-by-zero conditions occur. Catching specific error types lets a program recover gracefully or report actionable diagnostics instead of crashing."
+          },
+          {
+            "type": "prose",
+            "text": "Never swallow errors silently with bare catch-all handlers—log or handle only the specific exceptions you expect, and validate untrusted user input at program boundaries. Cleanup logic (finally blocks, RAII, or defer) guarantees resources like files and sockets are always released."
           }
         ],
         "questions": [
@@ -14082,6 +15858,18 @@
           {
             "type": "code",
             "text": "use std::fmt::Display;\ntrait Describe {\n    fn describe(&self) -> String;\n}\nstruct Dog;\nstruct Car { model: String }\nimpl Describe for Dog {\n    fn describe(&self) -> String { \"a dog\".to_string() }\n}\nimpl Describe for Car {\n    fn describe(&self) -> String { format!(\"a {}\", self.model) }\n}\nfn show(item: &impl Describe) { println!(\"{}\", item.describe()); }\nfn pair<T: Display>(a: T, b: T) -> String { format!(\"{a} & {b}\") }\nshow(&Dog);                                   // a dog\nshow(&Car { model: \"Mini\".to_string() });     // a Mini\nprintln!(\"{}\", pair(1, 2));                   // 1 & 2"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Rust, mastering 'Generics and Traits' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Generics and Traits', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           }
         ],
         "questions": [
@@ -14176,6 +15964,18 @@
           {
             "type": "code",
             "text": "fn pick<'a>(a: &'a str, b: &'a str, first: bool) -> &'a str {\n    if first { a } else { b }\n}\nstruct Parser<'a> {\n    input: &'a str,\n}\nimpl<'a> Parser<'a> {\n    fn first_word(&self) -> &'a str {\n        self.input.split(' ').next().unwrap_or(\"\")\n    }\n}\nlet text = String::from(\"hello brave world\");\nlet p = Parser { input: &text };\nprintln!(\"{} {}\", p.first_word(), pick(\"x\", \"y\", false));   // hello y"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Conditional statements let a program branch dynamically based on boolean expressions evaluated at runtime. Conditions are checked top-to-bottom, and only the first matching branch executes—making branch ordering critical when ranges or overlapping conditions are involved."
+          },
+          {
+            "type": "prose",
+            "text": "Avoid deeply nested if/else pyramids by using guard clauses (early returns) and elif/else-if chains or pattern matching (match/switch). Always test boundary values (such as 0, negative numbers, and exact thresholds like >= vs >) to confirm edge cases take the intended branch."
           },
           {
             "type": "heading",
@@ -14283,6 +16083,18 @@
           {
             "type": "code",
             "text": "let words = vec![\"apple\", \"fig\", \"banana\", \"kiwi\"];\nlet lens: Vec<usize> = words.iter().map(|w| w.len()).collect();\nprintln!(\"{:?}\", lens);                    // [5, 3, 6, 4]\nlet long: Vec<&str> = words.iter().copied().filter(|w| w.len() > 4).collect();\nprintln!(\"{:?}\", long);                    // [\"apple\", \"banana\"]\nlet total: i32 = (1..=5).map(|n| n * n).sum();\nprintln!(\"{total}\");                       // 55\nlet make_adder = |n: i32| move |x: i32| x + n;\nlet add5 = make_adder(5);\nprintln!(\"{}\", add5(10));                  // 15"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "Functions encapsulate reusable logic behind a clear name, parameter list, and return value, allowing large problems to be decomposed into small, testable building blocks. Parameters create a local scope so temporary variables inside a function do not accidentally corrupt global state."
+          },
+          {
+            "type": "prose",
+            "text": "Good functions follow the Single Responsibility Principle—doing one job well with shallow nesting and explicit return values rather than relying on hidden side effects. Be careful with mutable default arguments and always ensure recursive functions have a reachable base case."
           }
         ],
         "questions": [
@@ -14373,6 +16185,18 @@
           {
             "type": "code",
             "text": "use std::rc::Rc;\nuse std::cell::RefCell;\nlet shared = Rc::new(RefCell::new(vec![1, 2]));\nlet a = Rc::clone(&shared);\nlet b = Rc::clone(&shared);\na.borrow_mut().push(3);\nb.borrow_mut().push(4);\nprintln!(\"{:?} count={}\", shared.borrow(), Rc::strong_count(&shared));\n// [1, 2, 3, 4] count=3\nenum List { Cons(i32, Box<List>), Nil }\nuse List::{Cons, Nil};\nlet list = Cons(1, Box::new(Cons(2, Box::new(Nil))));"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Rust organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -14467,6 +16291,18 @@
           {
             "type": "code",
             "text": "mod bank {\n    pub struct Account {\n        pub owner: String,\n        balance: f64,                     // private\n    }\n    impl Account {\n        pub fn new(owner: &str) -> Self {\n            Account { owner: owner.to_string(), balance: 0.0 }\n        }\n        pub fn deposit(&mut self, n: f64) { self.balance += n; }\n        pub fn balance(&self) -> f64 { self.balance }\n    }\n}\nuse bank::Account;\nfn main() {\n    let mut a = Account::new(\"Asha\");\n    a.deposit(250.0);\n    println!(\"{} {}\", a.owner, a.balance());     // Asha 250\n}\n// add a dependency:  cargo add rand"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Rust organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -14557,6 +16393,18 @@
           {
             "type": "code",
             "text": "use std::sync::mpsc;\nuse std::thread;\nlet (tx, rx) = mpsc::channel();\nfor id in 1..=3 {\n    let tx = tx.clone();\n    thread::spawn(move || {\n        tx.send(id * 10).unwrap();\n    });\n}\ndrop(tx);                                  // close the original sender\nlet mut got: Vec<i32> = rx.iter().collect();\ngot.sort();\nprintln!(\"{:?}\", got);                     // [10, 20, 30]"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Rust organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -14651,6 +16499,18 @@
           {
             "type": "code",
             "text": "// Cargo.toml: tokio = { version = \"1\", features = [\"full\"] }\nuse tokio::time::{sleep, Duration};\nasync fn work(name: &str, ms: u64) -> String {\n    sleep(Duration::from_millis(ms)).await;\n    format!(\"{name} done\")\n}\n#[tokio::main]\nasync fn main() {\n    let (a, b) = tokio::join!(work(\"A\", 30), work(\"B\", 10));\n    println!(\"{a}, {b}\");           // A done, B done (about 30 ms in total)\n}\nmacro_rules! max_of {\n    ($a:expr, $b:expr) => { if $a > $b { $a } else { $b } };\n}\n// max_of!(3, 9) evaluates to 9"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "This topic governs how Rust organizes larger programs, manages system resources, and scales safely beyond single-file scripts. Explicit ownership, encapsulation, modular imports, and structured I/O prevent state leaks and make complex systems maintainable."
+          },
+          {
+            "type": "prose",
+            "text": "In production software, prefer well-defined interfaces, automatic resource management (such as with-statements, defer, or ownership lifetimes), and small focused modules. Always test boundary states—empty files, concurrent access, or invalid inputs—before integrating into larger workflows."
           }
         ],
         "questions": [
@@ -14741,6 +16601,18 @@
           {
             "type": "code",
             "text": "pub fn is_palindrome(s: &str) -> bool {\n    let c: Vec<char> = s\n        .chars()\n        .filter(|c| c.is_alphanumeric())\n        .map(|c| c.to_ascii_lowercase())\n        .collect();\n    c.iter().eq(c.iter().rev())\n}\n#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn simple() { assert!(is_palindrome(\"Level\")); }\n    #[test]\n    fn sentence() { assert!(is_palindrome(\"A man, a plan, a canal: Panama\")); }\n    #[test]\n    fn not_one() { assert!(!is_palindrome(\"rust\")); }\n}\n// run with: cargo test"
+          },
+          {
+            "type": "heading",
+            "text": "Core Theory & Best Practices"
+          },
+          {
+            "type": "prose",
+            "text": "In Rust, mastering 'Testing, Tooling and Best Practices' bridges basic syntax and real-world problem solving. Understanding both how the runtime executes these constructs and how data flows through them helps you reason about correctness, performance, and edge cases."
+          },
+          {
+            "type": "prose",
+            "text": "When practicing 'Testing, Tooling and Best Practices', start with a minimal working example, inspect intermediate values, and test edge inputs (empty, zero, negative, or boundary cases). Writing clear, modular code makes debugging and future extensions significantly easier."
           }
         ],
         "questions": [
