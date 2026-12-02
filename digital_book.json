@@ -157,6 +157,14 @@
           {
             "type": "code",
             "text": "a, b = 3, 8\na, b = b, a\nprint(a, b, type(a))      # 8 3 <class 'int'>"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Read name and age"
+          },
+          {
+            "type": "code",
+            "text": "name = input(\"Enter your name: \")\nage = int(input(\"Enter your age: \"))\nprint(f\"Hello {name}, next year you will be {age + 1}.\")"
           }
         ],
         "questions": [
@@ -184,6 +192,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Variables and Data Types' in Python, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Python syntax in 'Variables and Data Types'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Python program that asks the user for their city and favorite number using input(), then prints a formatted sentence.",
+            "answer": "city = input(\"City: \")\nnum = int(input(\"Number: \"))\nprint(f\"{city} - {num}\")"
           }
         ],
         "kbc_mcqs": [
@@ -358,6 +371,14 @@
           {
             "type": "code",
             "text": "s = \"banana\"\nprint(s[::-1], s.count(\"a\"), s.title(), len(s))\nprint(f\"{s.upper():>10}\")      # right-aligned in 10 spaces"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Read name and age"
+          },
+          {
+            "type": "code",
+            "text": "name = input(\"Enter your name: \")\nage = int(input(\"Enter your age: \"))\nprint(f\"Hello {name}, next year you will be {age + 1}.\")"
           }
         ],
         "questions": [
@@ -385,6 +406,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Strings and Input/Output' in Python, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Python syntax in 'Strings and Input/Output'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Python program that asks the user for their city and favorite number using input(), then prints a formatted sentence.",
+            "answer": "city = input(\"City: \")\nnum = int(input(\"Number: \"))\nprint(f\"{city} - {num}\")"
           }
         ],
         "kbc_mcqs": [
@@ -452,6 +478,14 @@
           {
             "type": "code",
             "text": "year = 2024\nif year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):\n    print(\"leap year\")\nelse:\n    print(\"not a leap year\")"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Even or Odd checker"
+          },
+          {
+            "type": "code",
+            "text": "n = int(input(\"Enter a number: \"))\nif n % 2 == 0:\n    print(n, \"is Even\")\nelse:\n    print(n, \"is Odd\")"
           }
         ],
         "questions": [
@@ -479,6 +513,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Conditional Statements' in Python, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Python syntax in 'Conditional Statements'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Python program that reads an integer from the user using input() and prints whether it is positive, negative, or zero.",
+            "answer": "n = int(input(\"Number: \"))\nprint(\"Positive\" if n > 0 else \"Negative\" if n < 0 else \"Zero\")"
           }
         ],
         "kbc_mcqs": [
@@ -546,6 +585,14 @@
           {
             "type": "code",
             "text": "n, total = 1234, 0\nwhile n > 0:\n    total += n % 10\n    n //= 10\nprint(total)       # 10"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Sum N numbers from user"
+          },
+          {
+            "type": "code",
+            "text": "count = int(input(\"How many numbers? \"))\ntotal = 0\nfor i in range(count):\n    total += int(input(f\"Value {i + 1}: \"))\nprint(\"Total =\", total)"
           }
         ],
         "questions": [
@@ -573,6 +620,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Loops' in Python, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Python syntax in 'Loops'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Python program that reads an integer N from input() and prints the multiplication table of N from 1 to 10.",
+            "answer": "n = int(input(\"N: \"))\nfor i in range(1, 11):\n    print(f\"{n} x {i} = {n * i}\")"
           }
         ],
         "kbc_mcqs": [
@@ -824,6 +876,14 @@
           {
             "type": "code",
             "text": "def power(base, exp=2):\n    return base ** exp\nprint(power(5), power(2, 10), power(exp=3, base=2))"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Function with user input"
+          },
+          {
+            "type": "code",
+            "text": "def square(x):\n    return x * x\n\nval = int(input(\"Enter a number to square: \"))\nprint(\"Square:\", square(val))"
           }
         ],
         "questions": [
@@ -851,6 +911,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Functions' in Python, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Python syntax in 'Functions'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Python function greet(name) and call it using a name read from input().",
+            "answer": "def greet(name):\n    print(f\"Welcome, {name}!\")\n\ngreet(input(\"Name: \"))"
           }
         ],
         "kbc_mcqs": [
@@ -910,6 +975,14 @@
           {
             "type": "code",
             "text": "matrix = [[1, 2], [3, 4], [5, 6]]\nflat = [x for row in matrix for x in row]\nprint(flat)          # [1, 2, 3, 4, 5, 6]"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Function with user input"
+          },
+          {
+            "type": "code",
+            "text": "def square(x):\n    return x * x\n\nval = int(input(\"Enter a number to square: \"))\nprint(\"Square:\", square(val))"
           }
         ],
         "questions": [
@@ -937,6 +1010,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Comprehensions, Lambda and Functional Tools' in Python, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Python syntax in 'Comprehensions, Lambda and Functional Tools'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Python function greet(name) and call it using a name read from input().",
+            "answer": "def greet(name):\n    print(f\"Welcome, {name}!\")\n\ngreet(input(\"Name: \"))"
           }
         ],
         "kbc_mcqs": [
@@ -1188,6 +1266,14 @@
           {
             "type": "code",
             "text": "while True:\n    try:\n        age = int(input(\"Age: \"))\n        break\n    except ValueError:\n        print(\"Enter digits only\")"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Safe integer input"
+          },
+          {
+            "type": "code",
+            "text": "try:\n    n = int(input(\"Enter an integer: \"))\n    print(\"100 // n =\", 100 // n)\nexcept ValueError:\n    print(\"Please enter a valid integer.\")\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero.\")"
           }
         ],
         "questions": [
@@ -1215,6 +1301,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Exceptions' in Python, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Python syntax in 'Exceptions'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Python program that reads a number with input() and handles ValueError if the user enters non-numeric text.",
+            "answer": "try:\n    x = float(input(\"Enter number: \"))\n    print(\"Valid:\", x)\nexcept ValueError:\n    print(\"Invalid number\")"
           }
         ],
         "kbc_mcqs": [
@@ -1490,6 +1581,14 @@
           {
             "type": "code",
             "text": "def average(nums: list[float], default: float = 0.0) -> float:\n    return sum(nums) / len(nums) if nums else default\nprint(average([1, 2, 3]), average([]))"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Read name and age"
+          },
+          {
+            "type": "code",
+            "text": "name = input(\"Enter your name: \")\nage = int(input(\"Enter your age: \"))\nprint(f\"Hello {name}, next year you will be {age + 1}.\")"
           }
         ],
         "questions": [
@@ -1517,6 +1616,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Type Hints, Concurrency and Standard Library' in Python, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Python syntax in 'Type Hints, Concurrency and Standard Library'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Python program that asks the user for their city and favorite number using input(), then prints a formatted sentence.",
+            "answer": "city = input(\"City: \")\nnum = int(input(\"Number: \"))\nprint(f\"{city} - {num}\")"
           }
         ],
         "kbc_mcqs": [
@@ -1864,6 +1968,14 @@
           {
             "type": "code",
             "text": "int big = Integer.MAX_VALUE;\nSystem.out.println(big + 1);          // -2147483648 (overflow)\nlong safe = (long) big + 1;           // 2147483648\ndouble d = 7 / 2;                     // 3.0 (integer division first)\nSystem.out.println(safe + \" \" + d);"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Scanner input"
+          },
+          {
+            "type": "code",
+            "text": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String name = sc.nextLine();\n        int age = sc.nextInt();\n        System.out.println(\"Hello \" + name + \", age \" + age);\n    }\n}"
           }
         ],
         "questions": [
@@ -1891,6 +2003,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Variables and Data Types' in Java, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Java syntax in 'Variables and Data Types'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Java program using Scanner to read a user's name and print a greeting.",
+            "answer": "Scanner sc = new Scanner(System.in); String name = sc.nextLine(); System.out.println(\"Hello \" + name);"
           }
         ],
         "kbc_mcqs": [
@@ -2052,6 +2169,14 @@
           {
             "type": "code",
             "text": "int a = 4, b = 9, c = 6;\nint max = (a > b) ? (a > c ? a : c) : (b > c ? b : c);\nSystem.out.println(max);              // 9"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Check sign from input"
+          },
+          {
+            "type": "code",
+            "text": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(n >= 0 ? \"Non-negative\" : \"Negative\");\n    }\n}"
           }
         ],
         "questions": [
@@ -2079,6 +2204,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Control Flow' in Java, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Java syntax in 'Control Flow'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Java program that reads an integer via Scanner and prints whether it is even or odd.",
+            "answer": "int n = sc.nextInt(); System.out.println(n % 2 == 0 ? \"Even\" : \"Odd\");"
           }
         ],
         "kbc_mcqs": [
@@ -2142,6 +2272,14 @@
           {
             "type": "code",
             "text": "long f = 1;\nfor (int i = 2; i <= 5; i++) f *= i;\nSystem.out.println(f);                // 120\nfor (int r = 1; r <= 3; r++) System.out.println(\"*\".repeat(r));"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Sum N inputs"
+          },
+          {
+            "type": "code",
+            "text": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), sum = 0;\n        for (int i = 0; i < n; i++) sum += sc.nextInt();\n        System.out.println(\"Sum = \" + sum);\n    }\n}"
           }
         ],
         "questions": [
@@ -2169,6 +2307,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Loops' in Java, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Java syntax in 'Loops'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Java program that reads N using Scanner and prints numbers from 1 to N.",
+            "answer": "int n = sc.nextInt(); for (int i = 1; i <= n; i++) System.out.println(i);"
           }
         ],
         "kbc_mcqs": [
@@ -2592,6 +2735,14 @@
           {
             "type": "code",
             "text": "class Account {\n    private double balance;\n    public double getBalance() { return balance; }\n    public void deposit(double amt) {\n        if (amt > 0) balance += amt;\n    }\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Check sign from input"
+          },
+          {
+            "type": "code",
+            "text": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(n >= 0 ? \"Non-negative\" : \"Negative\");\n    }\n}"
           }
         ],
         "questions": [
@@ -2619,6 +2770,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Encapsulation, Packages and Access Modifiers' in Java, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Java syntax in 'Encapsulation, Packages and Access Modifiers'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Java program that reads an integer via Scanner and prints whether it is even or odd.",
+            "answer": "int n = sc.nextInt(); System.out.println(n % 2 == 0 ? \"Even\" : \"Odd\");"
           }
         ],
         "kbc_mcqs": [
@@ -3784,6 +3940,14 @@
           {
             "type": "code",
             "text": "#include <stdio.h>\n#include <limits.h>\nint main(void) {\n    printf(\"%zu %zu %d\\n\", sizeof(char), sizeof(double), INT_MAX);\n    return 0;\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: scanf input"
+          },
+          {
+            "type": "code",
+            "text": "#include <stdio.h>\nint main() {\n    char name[50];\n    int age;\n    scanf(\"%49s %d\", name, &age);\n    printf(\"Hello %s, age %d\\n\", name, age);\n    return 0;\n}"
           }
         ],
         "questions": [
@@ -3811,6 +3975,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Variables, Data Types and Constants' in C, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing C syntax in 'Variables, Data Types and Constants'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a C program that reads two integers using scanf() and prints their sum.",
+            "answer": "int a, b; scanf(\"%d %d\", &a, &b); printf(\"%d\\n\", a + b);"
           }
         ],
         "kbc_mcqs": [
@@ -3874,6 +4043,14 @@
           {
             "type": "code",
             "text": "char line[100];\nif (fgets(line, sizeof line, stdin))\n    printf(\"You typed: %s\", line);"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: scanf input"
+          },
+          {
+            "type": "code",
+            "text": "#include <stdio.h>\nint main() {\n    char name[50];\n    int age;\n    scanf(\"%49s %d\", name, &age);\n    printf(\"Hello %s, age %d\\n\", name, age);\n    return 0;\n}"
           }
         ],
         "questions": [
@@ -3901,6 +4078,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Input and Output' in C, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing C syntax in 'Input and Output'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a C program that reads two integers using scanf() and prints their sum.",
+            "answer": "int a, b; scanf(\"%d %d\", &a, &b); printf(\"%d\\n\", a + b);"
           }
         ],
         "kbc_mcqs": [
@@ -4050,6 +4232,14 @@
           {
             "type": "code",
             "text": "char op = '*'; int a = 6, b = 3;\nswitch (op) {\n    case '+': printf(\"%d\\n\", a + b); break;\n    case '*': printf(\"%d\\n\", a * b); break;\n    default:  printf(\"bad operator\\n\");\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Even or Odd with scanf"
+          },
+          {
+            "type": "code",
+            "text": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%s\\n\", (n % 2 == 0) ? \"Even\" : \"Odd\");\n    return 0;\n}"
           }
         ],
         "questions": [
@@ -4077,6 +4267,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Decision Making' in C, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing C syntax in 'Decision Making'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a C program that reads an integer using scanf() and prints whether it is positive, negative, or zero.",
+            "answer": "int n; scanf(\"%d\", &n); if (n > 0) printf(\"Positive\"); else if (n < 0) printf(\"Negative\"); else printf(\"Zero\");"
           }
         ],
         "kbc_mcqs": [
@@ -4140,6 +4335,14 @@
           {
             "type": "code",
             "text": "for (int i = 1; i <= 4; i++) {\n    for (int j = 1; j <= i; j++) printf(\"%d \", j);\n    printf(\"\\n\");\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Loop over N inputs"
+          },
+          {
+            "type": "code",
+            "text": "#include <stdio.h>\nint main() {\n    int n, x, sum = 0;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) { scanf(\"%d\", &x); sum += x; }\n    printf(\"Sum = %d\\n\", sum);\n    return 0;\n}"
           }
         ],
         "questions": [
@@ -4167,6 +4370,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Loops' in C, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing C syntax in 'Loops'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a C program that reads N via scanf() and prints the factorial of N.",
+            "answer": "int n; long f = 1; scanf(\"%d\", &n); for (int i = 1; i <= n; i++) f *= i; printf(\"%ld\\n\", f);"
           }
         ],
         "kbc_mcqs": [
@@ -5332,6 +5540,14 @@
           {
             "type": "code",
             "text": "std::string line;\nstd::cout << \"Say something: \";\nstd::getline(std::cin, line);\nstd::cout << \"You said: \" << line << '\\n';"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: cin input"
+          },
+          {
+            "type": "code",
+            "text": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    string name;\n    int age;\n    cin >> name >> age;\n    cout << \"Hello \" << name << \", age \" << age << endl;\n    return 0;\n}"
           }
         ],
         "questions": [
@@ -5359,6 +5575,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'First Program and Basic I/O' in C++, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing C++ syntax in 'First Program and Basic I/O'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a C++ program that reads two integers with cin and prints their product.",
+            "answer": "int a, b; cin >> a >> b; cout << a * b << endl;"
           }
         ],
         "kbc_mcqs": [
@@ -5426,6 +5647,14 @@
           {
             "type": "code",
             "text": "auto x = 3.5;                    // double\nconstexpr int N = 4 * 4;         // computed at compile time\nint arr[N];                      // legal because N is a constant\nstd::cout << sizeof(arr) / sizeof(int);   // 16"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: cin input"
+          },
+          {
+            "type": "code",
+            "text": "#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    string name;\n    int age;\n    cin >> name >> age;\n    cout << \"Hello \" << name << \", age \" << age << endl;\n    return 0;\n}"
           }
         ],
         "questions": [
@@ -5453,6 +5682,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Variables, Types and Constants' in C++, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing C++ syntax in 'Variables, Types and Constants'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a C++ program that reads two integers with cin and prints their product.",
+            "answer": "int a, b; cin >> a >> b; cout << a * b << endl;"
           }
         ],
         "kbc_mcqs": [
@@ -5516,6 +5750,14 @@
           {
             "type": "code",
             "text": "int sum = 0;\nfor (int i = 1; i <= 10; ++i)\n    if (i % 2 == 0) sum += i;\nstd::cout << sum;      // 30"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Max of two inputs"
+          },
+          {
+            "type": "code",
+            "text": "#include <iostream>\nusing namespace std;\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << \"Max = \" << (a > b ? a : b) << endl;\n    return 0;\n}"
           }
         ],
         "questions": [
@@ -5543,6 +5785,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Operators, Decisions and Loops' in C++, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing C++ syntax in 'Operators, Decisions and Loops'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a C++ program that reads a score via cin and prints Pass if >= 40 else Fail.",
+            "answer": "int s; cin >> s; cout << (s >= 40 ? \"Pass\" : \"Fail\") << endl;"
           }
         ],
         "kbc_mcqs": [
@@ -7236,6 +7483,14 @@
           {
             "type": "code",
             "text": "const limit = 3;\nfor (let i = 0; i < limit; i++) { /* i exists only here */ }\nconsole.log(typeof i);       // \"undefined\""
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Read stdin with fs.readFileSync"
+          },
+          {
+            "type": "code",
+            "text": "const fs = require(\"fs\");\nconst lines = fs.readFileSync(0, \"utf8\").trim().split(/\\r?\\n/);\nconst name = lines[0] || \"Learner\";\nconsole.log(`Hello, ${name}!`);"
           }
         ],
         "questions": [
@@ -7263,6 +7518,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Variables, Scope and Hoisting' in JavaScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing JavaScript syntax in 'Variables, Scope and Hoisting'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a JavaScript program that reads a name from stdin (fs.readFileSync(0, 'utf8')) and prints a greeting.",
+            "answer": "const name = require(\"fs\").readFileSync(0, \"utf8\").trim(); console.log(`Hello, ${name}!`);"
           }
         ],
         "kbc_mcqs": [
@@ -7330,6 +7590,14 @@
           {
             "type": "code",
             "text": "console.log(typeof 3, typeof \"3\", typeof null, typeof []);\nconsole.log(Number(\"12\") + 1, \"12\" + 1, +\"3.5\", Boolean(\"0\"));\n// number string object object | 13 121 3.5 true"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Read stdin with fs.readFileSync"
+          },
+          {
+            "type": "code",
+            "text": "const fs = require(\"fs\");\nconst lines = fs.readFileSync(0, \"utf8\").trim().split(/\\r?\\n/);\nconst name = lines[0] || \"Learner\";\nconsole.log(`Hello, ${name}!`);"
           }
         ],
         "questions": [
@@ -7357,6 +7625,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Data Types and Type Conversion' in JavaScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing JavaScript syntax in 'Data Types and Type Conversion'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a JavaScript program that reads a name from stdin (fs.readFileSync(0, 'utf8')) and prints a greeting.",
+            "answer": "const name = require(\"fs\").readFileSync(0, \"utf8\").trim(); console.log(`Hello, ${name}!`);"
           }
         ],
         "kbc_mcqs": [
@@ -7510,6 +7783,14 @@
           {
             "type": "code",
             "text": "for (let i = 1; i <= 15; i++) {\n  const out = i % 15 === 0 ? \"FizzBuzz\" : i % 3 === 0 ? \"Fizz\" : i % 5 === 0 ? \"Buzz\" : i;\n  console.log(out);\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Number check from stdin"
+          },
+          {
+            "type": "code",
+            "text": "const fs = require(\"fs\");\nconst n = Number(fs.readFileSync(0, \"utf8\").trim());\nconsole.log(n % 2 === 0 ? \"Even\" : \"Odd\");"
           }
         ],
         "questions": [
@@ -7537,6 +7818,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Control Flow and Loops' in JavaScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing JavaScript syntax in 'Control Flow and Loops'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a JavaScript program that reads a number from stdin and prints whether it is >= 18 (Adult) or Minor.",
+            "answer": "const age = Number(require(\"fs\").readFileSync(0, \"utf8\").trim()); console.log(age >= 18 ? \"Adult\" : \"Minor\");"
           }
         ],
         "kbc_mcqs": [
@@ -8062,6 +8348,14 @@
           {
             "type": "code",
             "text": "class Bank {\n  static count = 0;\n  #balance = 0;\n  constructor() { Bank.count++; }\n  deposit(n) { this.#balance += n; return this.#balance; }\n}\nconsole.log(new Bank().deposit(50));     // 50"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Read stdin with fs.readFileSync"
+          },
+          {
+            "type": "code",
+            "text": "const fs = require(\"fs\");\nconst lines = fs.readFileSync(0, \"utf8\").trim().split(/\\r?\\n/);\nconst name = lines[0] || \"Learner\";\nconsole.log(`Hello, ${name}!`);"
           }
         ],
         "questions": [
@@ -8089,6 +8383,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Classes and Prototypes' in JavaScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing JavaScript syntax in 'Classes and Prototypes'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a JavaScript program that reads a name from stdin (fs.readFileSync(0, 'utf8')) and prints a greeting.",
+            "answer": "const name = require(\"fs\").readFileSync(0, \"utf8\").trim(); console.log(`Hello, ${name}!`);"
           }
         ],
         "kbc_mcqs": [
@@ -8880,6 +9179,14 @@
           {
             "type": "code",
             "text": "import { readFile } from \"node:fs/promises\";\nconst txt = await readFile(\"notes.txt\", \"utf8\");\nconsole.log(txt.split(\"\\n\").length, \"lines\");"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Read stdin with fs.readFileSync"
+          },
+          {
+            "type": "code",
+            "text": "const fs = require(\"fs\");\nconst lines = fs.readFileSync(0, \"utf8\").trim().split(/\\r?\\n/);\nconst name = lines[0] || \"Learner\";\nconsole.log(`Hello, ${name}!`);"
           }
         ],
         "questions": [
@@ -8907,6 +9214,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Node.js Basics' in JavaScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing JavaScript syntax in 'Node.js Basics'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a JavaScript program that reads a name from stdin (fs.readFileSync(0, 'utf8')) and prints a greeting.",
+            "answer": "const name = require(\"fs\").readFileSync(0, \"utf8\").trim(); console.log(`Hello, ${name}!`);"
           }
         ],
         "kbc_mcqs": [
@@ -9164,6 +9476,14 @@
           {
             "type": "code",
             "text": "let a: any = \"x\";   a.foo();            // no error, unsafe\nlet u: unknown = \"x\";\nif (typeof u === \"string\") console.log(u.toUpperCase());   // must narrow first"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Typed stdin input"
+          },
+          {
+            "type": "code",
+            "text": "import * as fs from \"fs\";\nconst input: string = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(`Input received: ${input}`);"
           }
         ],
         "questions": [
@@ -9191,6 +9511,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Basic Types and Annotations' in TypeScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing TypeScript syntax in 'Basic Types and Annotations'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a TypeScript snippet that reads a number from stdin, parses it as number, and prints its double.",
+            "answer": "const n: number = Number(require(\"fs\").readFileSync(0, \"utf8\").trim()); console.log(n * 2);"
           }
         ],
         "kbc_mcqs": [
@@ -9430,6 +9755,14 @@
           {
             "type": "code",
             "text": "interface Product {\n  readonly id: number;\n  title: string;\n  discount?: number;\n}\nconst p: Product = { id: 1, title: \"Pen\" };"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Typed stdin input"
+          },
+          {
+            "type": "code",
+            "text": "import * as fs from \"fs\";\nconst input: string = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(`Input received: ${input}`);"
           }
         ],
         "questions": [
@@ -9457,6 +9790,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Objects, Interfaces and Type Aliases' in TypeScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing TypeScript syntax in 'Objects, Interfaces and Type Aliases'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a TypeScript snippet that reads a number from stdin, parses it as number, and prints its double.",
+            "answer": "const n: number = Number(require(\"fs\").readFileSync(0, \"utf8\").trim()); console.log(n * 2);"
           }
         ],
         "kbc_mcqs": [
@@ -9520,6 +9858,14 @@
           {
             "type": "code",
             "text": "type Result = { ok: true; value: number } | { ok: false; error: string };\nfunction show(r: Result) {\n  return r.ok ? r.value : r.error;\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Typed stdin input"
+          },
+          {
+            "type": "code",
+            "text": "import * as fs from \"fs\";\nconst input: string = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(`Input received: ${input}`);"
           }
         ],
         "questions": [
@@ -9547,6 +9893,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Union, Intersection and Literal Types' in TypeScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing TypeScript syntax in 'Union, Intersection and Literal Types'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a TypeScript snippet that reads a number from stdin, parses it as number, and prints its double.",
+            "answer": "const n: number = Number(require(\"fs\").readFileSync(0, \"utf8\").trim()); console.log(n * 2);"
           }
         ],
         "kbc_mcqs": [
@@ -9614,6 +9965,14 @@
           {
             "type": "code",
             "text": "type Cat = { meow(): void }; type Dog = { bark(): void };\nfunction isCat(p: Cat | Dog): p is Cat { return \"meow\" in p; }\nfunction talk(p: Cat | Dog) { if (isCat(p)) p.meow(); else p.bark(); }"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Typed stdin input"
+          },
+          {
+            "type": "code",
+            "text": "import * as fs from \"fs\";\nconst input: string = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(`Input received: ${input}`);"
           }
         ],
         "questions": [
@@ -9641,6 +10000,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Narrowing and Type Guards' in TypeScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing TypeScript syntax in 'Narrowing and Type Guards'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a TypeScript snippet that reads a number from stdin, parses it as number, and prints its double.",
+            "answer": "const n: number = Number(require(\"fs\").readFileSync(0, \"utf8\").trim()); console.log(n * 2);"
           }
         ],
         "kbc_mcqs": [
@@ -9880,6 +10244,14 @@
           {
             "type": "code",
             "text": "interface User { id: number; name: string; email: string }\ntype PublicUser = Omit<User, \"email\">;\ntype UserPatch = Partial<Pick<User, \"name\" | \"email\">>;\nconst patch: UserPatch = { name: \"Neha\" };"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Typed stdin input"
+          },
+          {
+            "type": "code",
+            "text": "import * as fs from \"fs\";\nconst input: string = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(`Input received: ${input}`);"
           }
         ],
         "questions": [
@@ -9907,6 +10279,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Utility Types' in TypeScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing TypeScript syntax in 'Utility Types'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a TypeScript snippet that reads a number from stdin, parses it as number, and prints its double.",
+            "answer": "const n: number = Number(require(\"fs\").readFileSync(0, \"utf8\").trim()); console.log(n * 2);"
           }
         ],
         "kbc_mcqs": [
@@ -9970,6 +10347,14 @@
           {
             "type": "code",
             "text": "type Nullable<T> = { [K in keyof T]: T[K] | null };\ntype A = Nullable<{ a: number; b: string }>;\n// { a: number | null; b: string | null }"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Typed stdin input"
+          },
+          {
+            "type": "code",
+            "text": "import * as fs from \"fs\";\nconst input: string = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(`Input received: ${input}`);"
           }
         ],
         "questions": [
@@ -9997,6 +10382,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Mapped, Conditional and Template Literal Types' in TypeScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing TypeScript syntax in 'Mapped, Conditional and Template Literal Types'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a TypeScript snippet that reads a number from stdin, parses it as number, and prints its double.",
+            "answer": "const n: number = Number(require(\"fs\").readFileSync(0, \"utf8\").trim()); console.log(n * 2);"
           }
         ],
         "kbc_mcqs": [
@@ -10330,6 +10720,14 @@
           {
             "type": "code",
             "text": "type ButtonProps = { label: string; onClick: () => void; disabled?: boolean };\nexport function Button({ label, onClick, disabled = false }: ButtonProps) {\n  return <button onClick={onClick} disabled={disabled}>{label}</button>;\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Typed stdin input"
+          },
+          {
+            "type": "code",
+            "text": "import * as fs from \"fs\";\nconst input: string = fs.readFileSync(0, \"utf8\").trim();\nconsole.log(`Input received: ${input}`);"
           }
         ],
         "questions": [
@@ -10357,6 +10755,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'TypeScript in Practice: Node, Browser and React' in TypeScript, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing TypeScript syntax in 'TypeScript in Practice: Node, Browser and React'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a TypeScript snippet that reads a number from stdin, parses it as number, and prints its double.",
+            "answer": "const n: number = Number(require(\"fs\").readFileSync(0, \"utf8\").trim()); console.log(n * 2);"
           }
         ],
         "kbc_mcqs": [
@@ -10782,6 +11185,14 @@
           {
             "type": "code",
             "text": "a, b := 7, 2\nfmt.Println(a/b, float64(a)/float64(b))     // 3 3.5\nvar name string\nvar ok bool\nfmt.Printf(\"%q %v\\n\", name, ok)             // \"\" false\nconst (\n    Low = iota + 1       // 1\n    Mid                  // 2\n    High                 // 3\n)\nfmt.Println(Low, Mid, High)"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: fmt.Scanln input"
+          },
+          {
+            "type": "code",
+            "text": "package main\nimport \"fmt\"\nfunc main() {\n    var name string\n    var age int\n    fmt.Scanln(&name)\n    fmt.Scanln(&age)\n    fmt.Printf(\"Hello %s, age %d\\n\", name, age)\n}"
           }
         ],
         "questions": [
@@ -10809,6 +11220,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Variables, Constants and Basic Types' in Go, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Go syntax in 'Variables, Constants and Basic Types'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Go program that reads an integer using fmt.Scan and prints its square.",
+            "answer": "var n int; fmt.Scan(&n); fmt.Println(n * n)"
           }
         ],
         "kbc_mcqs": [
@@ -10872,6 +11288,14 @@
           {
             "type": "code",
             "text": "func grade(m int) string {\n    switch {\n    case m >= 90:\n        return \"A\"\n    case m >= 75:\n        return \"B\"\n    case m >= 50:\n        return \"C\"\n    default:\n        return \"F\"\n    }\n}\nfmt.Println(grade(82))     // B"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Even or Odd with fmt.Scan"
+          },
+          {
+            "type": "code",
+            "text": "package main\nimport \"fmt\"\nfunc main() {\n    var n int\n    fmt.Scan(&n)\n    if n%2 == 0 { fmt.Println(\"Even\") } else { fmt.Println(\"Odd\") }\n}"
           }
         ],
         "questions": [
@@ -10899,6 +11323,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Operators and Control Flow' in Go, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Go syntax in 'Operators and Control Flow'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Go program that reads two integers with fmt.Scan and prints the larger one.",
+            "answer": "var a, b int; fmt.Scan(&a, &b); if a > b { fmt.Println(a) } else { fmt.Println(b) }"
           }
         ],
         "kbc_mcqs": [
@@ -12616,6 +13045,14 @@
           {
             "type": "code",
             "text": "let mut score = 10;\nscore += 5;                        // same variable, changed\nlet score = score * 2;             // shadowing: a new variable (30)\nlet score = format!(\"{score} pts\"); // new type: String\nprintln!(\"{score}\");               // 30 pts"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: io::stdin input"
+          },
+          {
+            "type": "code",
+            "text": "use std::io;\nfn main() {\n    let mut name = String::new();\n    io::stdin().read_line(&mut name).unwrap();\n    println!(\"Hello, {}!\", name.trim());\n}"
           }
         ],
         "questions": [
@@ -12643,6 +13080,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Variables, Mutability and Shadowing' in Rust, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Rust syntax in 'Variables, Mutability and Shadowing'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Rust program that reads a line from io::stdin() and prints its length.",
+            "answer": "let mut s = String::new(); std::io::stdin().read_line(&mut s).unwrap(); println!(\"{}\", s.trim().len());"
           }
         ],
         "kbc_mcqs": [
@@ -12706,6 +13148,14 @@
           {
             "type": "code",
             "text": "let a: u8 = 250;\nprintln!(\"{:?}\", a.checked_add(10));    // None\nprintln!(\"{}\", a.wrapping_add(10));     // 4\nprintln!(\"{}\", a.saturating_add(10));   // 255\nlet t = (1, 2.5, 'x');\nlet (i, f, c) = t;\nprintln!(\"{i} {f} {c} {}\", t.0);        // 1 2.5 x 1\nlet arr = [0; 3];\nprintln!(\"{:?} {}\", arr, arr.len());    // [0, 0, 0] 3"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: io::stdin input"
+          },
+          {
+            "type": "code",
+            "text": "use std::io;\nfn main() {\n    let mut name = String::new();\n    io::stdin().read_line(&mut name).unwrap();\n    println!(\"Hello, {}!\", name.trim());\n}"
           }
         ],
         "questions": [
@@ -12733,6 +13183,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Data Types' in Rust, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Rust syntax in 'Data Types'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Rust program that reads a line from io::stdin() and prints its length.",
+            "answer": "let mut s = String::new(); std::io::stdin().read_line(&mut s).unwrap(); println!(\"{}\", s.trim().len());"
           }
         ],
         "kbc_mcqs": [
@@ -12792,6 +13247,14 @@
           {
             "type": "code",
             "text": "fn fizzbuzz(n: u32) -> String {\n    match (n % 3, n % 5) {\n        (0, 0) => \"FizzBuzz\".to_string(),\n        (0, _) => \"Fizz\".to_string(),\n        (_, 0) => \"Buzz\".to_string(),\n        _ => n.to_string(),\n    }\n}\nfor n in 1..=5 {\n    println!(\"{}\", fizzbuzz(n));    // 1, 2, Fizz, 4, Buzz\n}"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Parse integer from stdin"
+          },
+          {
+            "type": "code",
+            "text": "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let n: i32 = s.trim().parse().unwrap_or(0);\n    println!(\"{}\", if n % 2 == 0 { \"Even\" } else { \"Odd\" });\n}"
           }
         ],
         "questions": [
@@ -12819,6 +13282,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Control Flow and Loops' in Rust, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Rust syntax in 'Control Flow and Loops'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Rust program that reads an integer from io::stdin() and prints Positive, Negative, or Zero.",
+            "answer": "let n: i32 = s.trim().parse().unwrap_or(0); println!(\"{}\", if n > 0 {\"Positive\"} else if n < 0 {\"Negative\"} else {\"Zero\"});"
           }
         ],
         "kbc_mcqs": [
@@ -13708,6 +14176,14 @@
           {
             "type": "code",
             "text": "fn pick<'a>(a: &'a str, b: &'a str, first: bool) -> &'a str {\n    if first { a } else { b }\n}\nstruct Parser<'a> {\n    input: &'a str,\n}\nimpl<'a> Parser<'a> {\n    fn first_word(&self) -> &'a str {\n        self.input.split(' ').next().unwrap_or(\"\")\n    }\n}\nlet text = String::from(\"hello brave world\");\nlet p = Parser { input: &text };\nprintln!(\"{} {}\", p.first_word(), pick(\"x\", \"y\", false));   // hello y"
+          },
+          {
+            "type": "heading",
+            "text": "Interactive Input Example: Parse integer from stdin"
+          },
+          {
+            "type": "code",
+            "text": "use std::io;\nfn main() {\n    let mut s = String::new();\n    io::stdin().read_line(&mut s).unwrap();\n    let n: i32 = s.trim().parse().unwrap_or(0);\n    println!(\"{}\", if n % 2 == 0 { \"Even\" } else { \"Odd\" });\n}"
           }
         ],
         "questions": [
@@ -13735,6 +14211,11 @@
             "q_num": 5,
             "question": "What is a common mistake beginners make with 'Lifetimes' in Rust, and how do you avoid it?",
             "answer": "A common mistake is skipping edge-case checks or misusing Rust syntax in 'Lifetimes'. Always test small inputs first and run your code to verify."
+          },
+          {
+            "q_num": 6,
+            "question": "Write a Rust program that reads an integer from io::stdin() and prints Positive, Negative, or Zero.",
+            "answer": "let n: i32 = s.trim().parse().unwrap_or(0); println!(\"{}\", if n > 0 {\"Positive\"} else if n < 0 {\"Negative\"} else {\"Zero\"});"
           }
         ],
         "kbc_mcqs": [
