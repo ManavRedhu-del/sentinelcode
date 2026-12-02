@@ -551,6 +551,146 @@ def run_code(body: RunBody):
             return {"ok": False, "output": "Execution timed out (10 s limit)."}
 
 
+# ── Interactive IDLE-style Python Runner (/api/run/start, /poll, /input) ───
+import shutil
+import time
+import uuid
+
+_IDLE_SESSIONS: dict[str, dict] = {}
+_IDLE_LOCK = threading.Lock()
+
+
+class IdleInputBody(BaseModel):
+    line: str = ""
+
+
+def _cleanup_old_sessions():
+    now = time.time()
+    with _IDLE_LOCK:
+        stale = [k for k, v in _IDLE_SESSIONS.items() if now - v["ts"] > 120]
+        for k in stale:
+            s = _IDLE_SESSIONS.pop(k, None)
+            if s:
+                try:
+                    s["proc"].kill()
+                except Exception:
+                    pass
+                shutil.rmtree(s["td"], ignore_errors=True)
+
+
+@app.post("/api/run/start")
+def run_start(body: RunBody):
+    _cleanup_old_sessions()
+    if body.lang != "Python":
+        return JSONResponse(status_code=400, content={"error": "Interactive mode currently supports Python; use /api/run for other languages."})
+
+    sid = uuid.uuid4().hex[:12]
+    td = tempfile.mkdtemp(prefix="sc_idle_")
+    prog_path = Path(td) / "prog.py"
+    prog_path.write_text(body.code, encoding="utf-8")
+
+    wrapper = Path(td) / "_idle_wrap.py"
+    wrapper.write_text(
+        "import builtins, json, sys\n"
+        "def _sc_input(prompt=''):\n"
+        "    sys.stdout.write('\\x1e__SC_PROMPT__:' + json.dumps(str(prompt)) + '\\x1e\\n')\n"
+        "    sys.stdout.flush()\n"
+        "    line = sys.stdin.readline()\n"
+        "    if line == '':\n"
+        "        raise EOFError('EOF when reading a line')\n"
+        "    return line.rstrip('\\r\\n')\n"
+        "builtins.input = _sc_input\n"
+        "with open('prog.py', encoding='utf-8') as _f:\n"
+        "    _src = _f.read()\n"
+        "exec(compile(_src, 'prog.py', 'exec'), {'__name__': '__main__'})\n",
+        encoding="utf-8",
+    )
+
+    proc = subprocess.Popen(
+        [sys.executable, "-u", str(wrapper)],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+        cwd=td,
+    )
+
+    sess = {
+        "proc": proc,
+        "td": td,
+        "chunks": [],
+        "waiting_prompt": None,
+        "done": False,
+        "ok": True,
+        "ts": time.time(),
+    }
+    with _IDLE_LOCK:
+        _IDLE_SESSIONS[sid] = sess
+
+    def _reader():
+        try:
+            for raw in proc.stdout:
+                sess["ts"] = time.time()
+                if raw.startswith("\x1e__SC_PROMPT__:") and raw.rstrip("\r\n").endswith("\x1e"):
+                    payload = raw.rstrip("\r\n")[len("\x1e__SC_PROMPT__:"):-1]
+                    try:
+                        sess["waiting_prompt"] = json.loads(payload)
+                    except Exception:
+                        sess["waiting_prompt"] = payload
+                else:
+                    sess["chunks"].append(raw)
+        finally:
+            rc = proc.wait()
+            sess["ok"] = (rc == 0)
+            sess["done"] = True
+
+    threading.Thread(target=_reader, daemon=True).start()
+    return {"session_id": sid}
+
+
+@app.get("/api/run/poll/{sid}")
+def run_poll(sid: str):
+    with _IDLE_LOCK:
+        sess = _IDLE_SESSIONS.get(sid)
+    if not sess:
+        return JSONResponse(status_code=404, content={"error": "Session not found"})
+    # Brief wait if nothing ready yet and not done/waiting
+    for _ in range(8):
+        if sess["chunks"] or sess["waiting_prompt"] is not None or sess["done"]:
+            break
+        time.sleep(0.03)
+    chunks = sess["chunks"][:]
+    sess["chunks"].clear()
+    out = {
+        "output": "".join(chunks),
+        "waiting_prompt": sess["waiting_prompt"],
+        "done": sess["done"],
+        "ok": sess["ok"],
+    }
+    if sess["done"] and not sess["chunks"]:
+        with _IDLE_LOCK:
+            _IDLE_SESSIONS.pop(sid, None)
+        shutil.rmtree(sess["td"], ignore_errors=True)
+    return out
+
+
+@app.post("/api/run/input/{sid}")
+def run_input(sid: str, body: IdleInputBody):
+    with _IDLE_LOCK:
+        sess = _IDLE_SESSIONS.get(sid)
+    if not sess or sess["done"]:
+        return JSONResponse(status_code=404, content={"error": "Session not active"})
+    sess["waiting_prompt"] = None
+    sess["ts"] = time.time()
+    try:
+        sess["proc"].stdin.write(body.line + "\n")
+        sess["proc"].stdin.flush()
+        return {"ok": True}
+    except Exception as e:
+        return JSONResponse(status_code=500, content={"error": str(e)})
+
+
 # ── curriculum_cache.json (single-file local curriculum & question bank) ───
 import threading
 
