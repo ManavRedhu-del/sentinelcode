@@ -32,6 +32,7 @@ from engine import (
     classify_and_remediate,
     differential_test_python,
     get_telemetry,
+    grade_book_qa,
     record_metric,
     reset_error_telemetry,
 )
@@ -450,6 +451,7 @@ def _cloud_execute(lang: str, code: str, stdin_str: str) -> dict:
 # ── /api/run ───────────────────────────────────────────────────────────────
 @app.post("/api/run")
 def run_code(body: RunBody):
+    t0 = time.perf_counter()
     lang = body.lang
     code = body.code
     stdin_data = body.stdin.encode()
@@ -543,7 +545,8 @@ def run_code(body: RunBody):
             stdout = proc.stdout.decode(errors="replace")
             stderr = proc.stderr.decode(errors="replace")
             ok = proc.returncode == 0
-            return {"ok": ok, "output": stdout + (("\n--- stderr ---\n" + stderr) if stderr else "")}
+            exec_ms = round((time.perf_counter() - t0) * 1000, 1)
+            return {"ok": ok, "exec_ms": exec_ms, "output": stdout + (("\n--- stderr ---\n" + stderr) if stderr else "")}
 
         except FileNotFoundError:
             # Local runtime not installed — run seamlessly on the platform's cloud sandbox
@@ -624,6 +627,8 @@ def run_start(body: RunBody):
         "waiting_prompt": None,
         "done": False,
         "ok": True,
+        "t0": time.perf_counter(),
+        "exec_ms": 0.0,
         "ts": time.time(),
     }
     with _IDLE_LOCK:
@@ -644,6 +649,7 @@ def run_start(body: RunBody):
         finally:
             rc = proc.wait()
             sess["ok"] = (rc == 0)
+            sess["exec_ms"] = round((time.perf_counter() - sess["t0"]) * 1000, 1)
             sess["done"] = True
 
     threading.Thread(target=_reader, daemon=True).start()
@@ -668,6 +674,7 @@ def run_poll(sid: str):
         "waiting_prompt": sess["waiting_prompt"],
         "done": sess["done"],
         "ok": sess["ok"],
+        "exec_ms": sess["exec_ms"],
     }
     if sess["done"] and not sess["chunks"]:
         with _IDLE_LOCK:
@@ -868,6 +875,48 @@ def elaborate_chapter(body: ElaborateBody):
     }
     res = gemini(prompt, schema)
     ch["deep_dive"] = res
+    with _CACHE_LOCK:
+        BOOK_PATH.write_text(json.dumps(book, indent=2, ensure_ascii=False), encoding="utf-8")
+    return res
+
+
+class CheckQABody(BaseModel):
+    user_answer: str = ""
+    expected_answer: str = ""
+
+
+@app.post("/api/book/check_qa")
+def check_book_qa(body: CheckQABody):
+    return grade_book_qa(body.user_answer, body.expected_answer)
+
+
+@app.post("/api/book/syntax_table")
+def chapter_syntax_table(body: ElaborateBody):
+    book = _get_book()
+    lang_book = book.get(body.lang)
+    if not lang_book:
+        raise HTTPException(status_code=404, detail="Language not found")
+    ch = next((c for c in lang_book.get("chapters", []) if c["number"] == body.chapter_num), None)
+    if not ch:
+        raise HTTPException(status_code=404, detail="Chapter not found")
+    if ch.get("syntax_table"):
+        return ch["syntax_table"]
+
+    prompt = (
+        f"Create a W3Schools-style quick Syntax & Methods Reference Table for {body.lang} Chapter {ch['number']}: '{ch['title']}'.\n"
+        "Return 4 to 6 concise rows covering the key syntax, functions, or operators in this chapter."
+    )
+    schema = {
+        "rows": [
+            {
+                "syntax": "Keyword / method / syntax",
+                "description": "Short 1-line explanation",
+                "example": "Short 1-line code snippet"
+            }
+        ]
+    }
+    res = gemini(prompt, schema)
+    ch["syntax_table"] = res
     with _CACHE_LOCK:
         BOOK_PATH.write_text(json.dumps(book, indent=2, ensure_ascii=False), encoding="utf-8")
     return res
