@@ -32,6 +32,7 @@ from engine import (
     differential_test_python,
     get_telemetry,
     record_metric,
+    reset_error_telemetry,
 )
 
 # ── load .env ──────────────────────────────────────────────────────────────
@@ -659,6 +660,12 @@ def practice_grade(body: PracticeGBody):
 @app.get("/api/metrics")
 def metrics():
     return get_telemetry()
+
+
+@app.post("/api/metrics/reset")
+def metrics_reset():
+    reset_error_telemetry()
+    return {"ok": True}
 
 
 BOOK_PATH = Path(__file__).resolve().parent / "digital_book.json"
