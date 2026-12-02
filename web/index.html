@@ -114,6 +114,19 @@ iframe.prev{width:100%;height:260px;border:1px solid var(--bd);border-radius:10p
 .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .m-box{background:var(--ed);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
 .m-box b{font-size:20px;color:var(--ac);display:block}
+.io-side{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;align-items:stretch;min-height:210px}
+.io-side>pre,.io-side>.ed{height:100%;min-height:200px;margin:0}
+.io-side>.out,.io-side>.con-wrap{display:flex;flex-direction:column;min-height:200px}
+.io-side .con{max-height:none;flex:1;min-height:175px}
+.io-side>.out:empty::before{content:"Executed output will appear here ▶";display:flex;align-items:center;justify-content:center;flex:1;min-height:198px;color:var(--mut);font-size:12.5px;border:1px dashed var(--bd);border-radius:10px;padding:12px;text-align:center}
+.an-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 14px}
+.an-card{background:var(--ed);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.an-card span{font-size:12px;color:var(--mut);display:block}
+.an-card b{font-size:20px;color:var(--ac);display:block;margin-top:2px}
+.an-charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.an-panel{background:var(--ed);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.an-panel h4{margin:0 0 8px;font-size:13px;color:var(--tx)}
+@media(max-width:960px){.io-side{grid-template-columns:1fr}.an-kpis{grid-template-columns:1fr 1fr}.an-charts{grid-template-columns:1fr}}
 @media(max-width:820px){.split{grid-template-columns:1fr;overflow:auto}.pane{overflow:visible}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 :focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
@@ -126,6 +139,7 @@ iframe.prev{width:100%;height:260px;border:1px solid var(--bd);border-radius:10p
   <span class="pill" title="All 8 languages execute on-platform with zero local setup">All 8 Languages Ready</span>
   <span class="sp"></span>
   <button class="btn" id="wasmBtn" title="Toggle In-Browser WebAssembly Execution (Pyodide/JS)">⚡ WASM: Off</button>
+  <button class="btn" id="analyticsBtn" title="View Learning Analytics, Progress &amp; Graphs">📈 Analytics</button>
   <button class="btn" id="metricsBtn" title="View Live Telemetry & Cache Metrics">📊 Metrics</button>
   <button class="btn" id="theme" title="Switch Low / Bright mode"></button>
   <button class="btn" id="gear" title="API key settings">⚙ Key</button>
@@ -156,6 +170,17 @@ iframe.prev{width:100%;height:260px;border:1px solid var(--bd);border-radius:10p
   <div id="metricsBody"><div class="load">Loading</div></div>
   <div class="bar" style="margin-top:12px;justify-content:flex-end">
     <button class="btn" id="closeMetrics">Close</button>
+  </div>
+</dialog>
+
+<dialog id="analyticsDlg" style="width:min(780px,95vw)">
+  <div class="bar" style="justify-content:space-between;margin-bottom:8px">
+    <h3 style="margin:0">📈 Learning &amp; Coding Analytics</h3>
+    <button class="btn sm" id="resetAnalytics" title="Reset local analytics history">Reset Local</button>
+  </div>
+  <div id="analyticsBody"><div class="load">Loading analytics</div></div>
+  <div class="bar" style="margin-top:12px;justify-content:flex-end">
+    <button class="btn" id="closeAnalytics">Close</button>
   </div>
 </dialog>
 
@@ -229,12 +254,15 @@ function hl(code){const l=LANGS[S.lang][1];try{return window.hljs?hljs.highlight
 let uid=0;const blocks={};
 function codeBlock(code,{name='code',run=true,replace=false}={}){
   const id='b'+(++uid);blocks[id]=code;const ext=LANGS[S.lang][0];
+  const inner = run
+    ? `<div class="io-side"><pre><code>${hl(code)}</code></pre><div class="out"></div></div>`
+    : `<pre><code>${hl(code)}</code></pre><div class="out"></div>`;
   return `<div class="cb" id="${id}"><div class="bar"><span class="mut">${esc(name)}</span><span class="bar">
     <button class="btn sm" data-a="copy" data-id="${id}">Copy</button>
     <button class="btn sm" data-a="dl" data-id="${id}">Download .${ext}</button>
     ${replace?`<button class="btn sm pri" data-a="replace" data-id="${id}">Replace My Code</button>`:''}
     ${run?`<button class="btn sm pri" data-a="run" data-id="${id}">Run</button>`:''}</span></div>
-    <pre><code>${hl(code)}</code></pre><div class="out"></div></div>`;
+    ${inner}</div>`;
 }
 /* ---------- WASM (Pyodide + In-Browser JS) & Telemetry ---------- */
 let useWasm = localStorage.getItem('sc:wasm') === '1';
@@ -270,6 +298,153 @@ $('#metricsBtn').onclick = async () => {
   } catch (e) {
     box.innerHTML = `<div class="issue">${esc(e.message)}</div>`;
   }
+};
+
+/* ---------- Learning & Coding Analytics ---------- */
+function todayKey(){ return new Date().toISOString().slice(0,10); }
+function getAn(){ return store.get('analytics', { seconds: 0, practiceDone: 0, localErrors: 0, daily: {} }); }
+function saveAn(a){ store.set('analytics', a); }
+function trackEvent({questions=0, errors=0, seconds=0}={}){
+  const a = getAn();
+  const d = todayKey();
+  if(!a.daily) a.daily = {};
+  if(!a.daily[d]) a.daily[d] = { seconds: 0, questions: 0, errors: 0 };
+  a.seconds = (a.seconds || 0) + seconds;
+  a.practiceDone = (a.practiceDone || 0) + questions;
+  a.localErrors = (a.localErrors || 0) + errors;
+  a.daily[d].seconds += seconds;
+  a.daily[d].questions += questions;
+  a.daily[d].errors += errors;
+  saveAn(a);
+}
+setInterval(() => { if (!document.hidden) trackEvent({ seconds: 15 }); }, 15000);
+
+function countBookStats(){
+  let chaptersDone = 0, bookQADone = 0;
+  const byLang = {};
+  for (const lg of Object.keys(LANGS)) {
+    const chMap = store.get(lg + ':bookdone', {});
+    const chCnt = Object.values(chMap).filter(Boolean).length;
+    chaptersDone += chCnt;
+    let qaCnt = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(`sc:${lg}:qa:`)) {
+        try { qaCnt += Object.keys(JSON.parse(localStorage.getItem(k) || '{}')).length; } catch {}
+      }
+    }
+    bookQADone += qaCnt;
+    if (chCnt || qaCnt) byLang[lg] = { chapters: chCnt, qa: qaCnt };
+  }
+  return { chaptersDone, bookQADone, byLang };
+}
+
+function svgBarChart(days){
+  const w = 320, h = 150, padL = 26, padB = 24, padT = 14;
+  const maxV = Math.max(1, ...days.map(d => Math.max(d.mins, d.questions)));
+  const bw = (w - padL - 10) / days.length;
+  const bars = days.map((d, i) => {
+    const x = padL + i * bw + 4;
+    const mh = Math.round(((d.mins / maxV) * (h - padB - padT)));
+    const qh = Math.round(((d.questions / maxV) * (h - padB - padT)));
+    const cw = Math.max(6, (bw - 12) / 2);
+    return `
+      <rect x="${x}" y="${h - padB - mh}" width="${cw}" height="${mh}" rx="2" fill="var(--ac)"/>
+      <rect x="${x + cw + 2}" y="${h - padB - qh}" width="${cw}" height="${qh}" rx="2" fill="var(--ac2)"/>
+      <text x="${x + bw/2 - 4}" y="${h - 8}" font-size="9" fill="var(--mut)" text-anchor="middle">${esc(d.label)}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">
+    <line x1="${padL}" y1="${h-padB}" x2="${w-6}" y2="${h-padB}" stroke="var(--bd)"/>
+    ${bars}
+  </svg>
+  <div class="mut" style="font-size:11px;margin-top:4px;display:flex;gap:12px">
+    <span><b style="color:var(--ac)">■</b> Active Mins</span>
+    <span><b style="color:var(--ac2)">■</b> Questions</span>
+  </div>`;
+}
+
+function svgHBarChart(items, color='var(--bad)'){
+  if (!items.length) return '<p class="mut" style="font-size:12.5px;margin:8px 0">No errors recorded yet — keep coding!</p>';
+  const maxV = Math.max(1, ...items.map(x => x.value));
+  return items.slice(0, 6).map(x => {
+    const pct = Math.max(6, Math.round((x.value / maxV) * 100));
+    return `<div style="margin:6px 0">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px">
+        <span>${esc(x.label)}</span><b>${x.value}</b>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--bd);border-radius:6px;height:10px;overflow:hidden">
+        <div style="width:${pct}%;height:100%;background:${color};border-radius:6px"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+$('#closeAnalytics').onclick = () => $('#analyticsDlg').close();
+$('#resetAnalytics').onclick = () => {
+  store.set('analytics', { seconds: 0, practiceDone: 0, localErrors: 0, daily: {} });
+  $('#analyticsBtn').click();
+};
+$('#analyticsBtn').onclick = async () => {
+  $('#analyticsDlg').showModal();
+  const box = $('#analyticsBody');
+  box.innerHTML = '<div class="load">Loading analytics</div>';
+  const a = getAn();
+  const bs = countBookStats();
+  let serverErrs = {}, serverTotalErrs = 0;
+  try {
+    const base = (location.protocol === 'file:') ? 'http://127.0.0.1:8001' : '';
+    const d = await (await fetch(base + '/api/metrics')).json();
+    serverErrs = d.errors_by_lang || {};
+    for (const mp of Object.values(serverErrs)) {
+      for (const v of Object.values(mp)) serverTotalErrs += Number(v || 0);
+    }
+  } catch {}
+
+  const totalQ = (a.practiceDone || 0) + bs.bookQADone;
+  const totalErr = Math.max(serverTotalErrs, a.localErrors || 0);
+  const secs = a.seconds || 0;
+  const hrs = (secs / 3600).toFixed(2);
+  const hm = `${Math.floor(secs / 3600)}h ${Math.floor((secs % 3600) / 60)}m`;
+
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const dt = new Date(Date.now() - i * 86400000);
+    const k = dt.toISOString().slice(0, 10);
+    const rec = (a.daily && a.daily[k]) || {};
+    days.push({ label: k.slice(5), mins: Math.round((rec.seconds || 0) / 60), questions: rec.questions || 0 });
+  }
+
+  const errCounts = {};
+  for (const [lg, mp] of Object.entries(serverErrs)) {
+    for (const [cls, cnt] of Object.entries(mp)) {
+      const k = `${lg}: ${cls}`;
+      errCounts[k] = (errCounts[k] || 0) + Number(cnt || 0);
+    }
+  }
+  const errItems = Object.entries(errCounts).sort((x, y) => y[1] - x[1]).map(([label, value]) => ({ label, value }));
+  const langItems = Object.entries(bs.byLang).map(([lg, st]) => ({ label: `${lg} (Ch: ${st.chapters}, QA: ${st.qa})`, value: st.chapters + st.qa }));
+
+  box.innerHTML = `
+    <div class="an-kpis">
+      <div class="an-card"><span>Questions Done</span><b>${totalQ}</b><span style="font-size:11px">Practice: ${a.practiceDone||0} · Book: ${bs.bookQADone}</span></div>
+      <div class="an-card"><span>Chapters Completed</span><b>${bs.chaptersDone}</b><span style="font-size:11px">Digital Book</span></div>
+      <div class="an-card"><span>Errors Made</span><b style="color:var(--bad)">${totalErr}</b><span style="font-size:11px">Tracked &amp; Remediated</span></div>
+      <div class="an-card"><span>Hours Spent</span><b>${hm}</b><span style="font-size:11px">${hrs} hrs active</span></div>
+    </div>
+    <div class="an-charts">
+      <div class="an-panel">
+        <h4>📅 7-Day Study Time &amp; Questions</h4>
+        ${svgBarChart(days)}
+      </div>
+      <div class="an-panel">
+        <h4>🐛 Errors by Language &amp; Class</h4>
+        ${svgHBarChart(errItems, 'var(--bad)')}
+      </div>
+    </div>
+    <div class="an-panel" style="margin-top:12px">
+      <h4>📚 Progress by Language (Chapters + Book Q&amp;A)</h4>
+      ${langItems.length ? svgHBarChart(langItems, 'var(--ac)') : '<p class="mut" style="font-size:12.5px;margin:6px 0">Complete chapters or book questions in Learning Phase to see per-language mastery.</p>'}
+    </div>`;
 };
 
 async function runWasmPython(code, stdin='') {
@@ -340,19 +515,19 @@ async function runCode(code,out,stdin=''){
       console.log=(...a)=>logs.push(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' '));
       new Function(code)();
       out.innerHTML=`<pre class="con ok">[WASM/JS]\n${esc(logs.join('\n')||'(no output)')}</pre>`;
-    }catch(e){out.innerHTML=`<pre class="con err">${esc(String(e))}</pre>`}
+    }catch(e){trackEvent({errors:1});out.innerHTML=`<pre class="con err">${esc(String(e))}</pre>`}
     finally{console.log=orig}
     return;
   }
   if(useWasm && S.lang==='Python'){
     out.innerHTML='<div class="load">Running in Pyodide WASM</div>';
-    try{const r=await runWasmPython(code,stdin);out.innerHTML=`<pre class="con ${r.ok?'ok':'err'}">[Pyodide WASM]\n${esc(r.output)}</pre>`}
-    catch(e){out.innerHTML=`<pre class="con err">${esc(e.message)}</pre>`}
+    try{const r=await runWasmPython(code,stdin);if(!r.ok)trackEvent({errors:1});out.innerHTML=`<pre class="con ${r.ok?'ok':'err'}">[Pyodide WASM]\n${esc(r.output)}</pre>`}
+    catch(e){trackEvent({errors:1});out.innerHTML=`<pre class="con err">${esc(e.message)}</pre>`}
     return;
   }
   out.innerHTML='<div class="load">Running</div>';
-  try{const r=await api('run',{code,stdin});out.innerHTML=`<pre class="con ${r.ok?'ok':'err'}">${esc(r.output)}</pre>`}
-  catch(e){out.innerHTML=`<pre class="con err">${esc(e.message)}</pre>`}
+  try{const r=await api('run',{code,stdin});if(!r.ok)trackEvent({errors:1});out.innerHTML=`<pre class="con ${r.ok?'ok':'err'}">${esc(r.output)}</pre>`}
+  catch(e){trackEvent({errors:1});out.innerHTML=`<pre class="con err">${esc(e.message)}</pre>`}
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.id,code=blocks[id];
@@ -365,7 +540,7 @@ document.addEventListener('keydown',e=>{
   if(e.target.classList.contains('ed')&&e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4}
 });
 const editor=(ph,val='')=>`<textarea class="ed" id="code" spellcheck="false" placeholder="${esc(ph)}">${esc(val)}</textarea>`;
-const consoleBox=()=>`<div class="bar"><button class="btn sm pri" id="runBtn">Run Code</button><input class="in" id="stdin" style="max-width:260px" placeholder="stdin input (optional)"></div><div id="runOut"></div>`;
+const consoleBox=()=>`<div class="con-wrap"><div class="bar"><button class="btn sm pri" id="runBtn">Run Code</button><input class="in" id="stdin" style="max-width:190px" placeholder="stdin (optional)"></div><div id="runOut" class="out" style="flex:1;display:flex;flex-direction:column;margin-top:8px"></div></div>`;
 const wireRun=()=>{const b=$('#runBtn');if(b)b.onclick=()=>runCode($('#code').value,$('#runOut'),$('#stdin').value)};
 
 /* ---------- screens ---------- */
@@ -405,8 +580,8 @@ const split=(l,r)=>`<div class="split"><section class="pane" id="L">${l}</sectio
 
 /* BUILD */
 function viewBuild(){
-  $('#main').innerHTML=split('<h3>Diagnostics</h3><p class="mut">Paste or write code on the right, then choose Check &amp; Fix Code. Every problem is listed with the reason and the fix.</p>',
-   editor(`Write or paste your ${S.lang} code here`)+`<div class="bar"><button class="btn pri" id="fix">Check &amp; Fix Code</button></div>`+consoleBox());
+  $('#main').innerHTML=split('<h3>Diagnostics</h3><p class="mut">Write code on the left, see executed output on the right, or click Check &amp; Fix Code for AST diagnostics &amp; remediation.</p>',
+   `<div class="io-side" style="flex:1;min-height:0">${editor(`Write or paste your ${S.lang} code here`)}${consoleBox()}</div><div class="bar"><button class="btn pri" id="fix">Check &amp; Fix Code</button></div>`);
   wireRun();
   $('#fix').onclick=async()=>{
     const code=$('#code').value;if(!code.trim())return;
@@ -415,6 +590,7 @@ function viewBuild(){
     guarded($('#fix'),$('#L'),async()=>{
       const r=await api('build',{code});
       const errs=r.errors||[];
+      if(errs.length) trackEvent({errors:errs.length});
       if(!errs.length){
         $('#L').innerHTML=`<h3>Diagnostics (${esc(S.lang)})</h3>
           <div style="border-left:3px solid var(--ac);background:rgba(16,185,129,.1);padding:12px 14px;border-radius:0 10px 10px 0;margin:10px 0">
@@ -434,7 +610,7 @@ function viewBuild(){
 /* PRACTICE */
 function viewPractice(){
   $('#main').innerHTML=split(`<div class="bar"><select id="lvl">${['Beginner','Intermediate','Expert'].map(x=>`<option${x===S.level?' selected':''}>${x}</option>`).join('')}</select><button class="btn pri" id="newQ">New question</button></div><div id="qBox" style="margin-top:12px"><p class="mut">Pick a level and generate a question.</p></div><div id="fb"></div>`,
-   editor('Write your answer (code or text)')+`<div class="bar"><button class="btn pri" id="sub1" disabled>Submit Answer</button></div>`+consoleBox());
+   `<div class="io-side" style="flex:1;min-height:0">${editor('Write your answer (code or text)')}${consoleBox()}</div><div class="bar"><button class="btn pri" id="sub1" disabled>Submit Answer</button></div>`);
   wireRun();let q=null;const seen=store.get(S.lang+':seen',[]);
   $('#lvl').onchange=e=>S.level=e.target.value;
   $('#newQ').onclick=()=>{$('#fb').innerHTML='';guarded($('#newQ'),$('#qBox'),async()=>{
@@ -444,6 +620,7 @@ function viewPractice(){
   $('#sub1').onclick=()=>{guarded($('#sub1'),$('#fb'),async()=>{
     const r=await api('practice/grade',{question:q.question,code:$('#code').value});
     const v=(r.verdict||'').split(' ')[0];
+    trackEvent({questions:1, errors: v!=='Correct'?1:0});
     const hasWrong=(v!=='Correct') && (r.what_is_wrong||'').trim();
     $('#fb').innerHTML=`<h4>Verdict <span class="tag t-${esc(v)}">${esc(r.verdict)}</span></h4>`+
       (hasWrong?`<h4>What is wrong</h4><p style="white-space:pre-wrap">${esc(r.what_is_wrong)}</p><p class="mut" style="white-space:pre-wrap">${esc(r.why)}</p><h4>What should be written instead</h4>${codeBlock(r.ideal_answer||'',{name:'Ideal answer',run:false})}`:'')+
