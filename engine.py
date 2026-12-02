@@ -326,3 +326,37 @@ def differential_test_python(user_code: str, ref_code: str | None = None) -> dic
         "differential": ref_results is not None,
         "cases": cases,
     }
+
+
+def grade_book_qa(user_answer: str, expected_answer: str) -> dict:
+    """
+    Zero-token deterministic Q&A grader (W3Schools-style instant concept check).
+    Compares key programming tokens & concepts without calling any LLM.
+    """
+    ua = (user_answer or "").strip()
+    ea = (expected_answer or "").strip()
+    if not ua:
+        return {"status": "Needs Review", "score": 0, "feedback": "Enter an answer first or view the solution."}
+    if not ea:
+        return {"status": "Correct", "score": 100, "feedback": "Answer recorded."}
+
+    def toks(s: str) -> set[str]:
+        raw = set(re.findall(r"[a-z0-9_+#]+", s.lower()))
+        return raw - _STOPWORDS
+
+    u_toks = toks(ua)
+    e_toks = toks(ea)
+    if not e_toks:
+        return {"status": "Correct", "score": 100, "feedback": "Answer recorded."}
+
+    matched = [t for t in e_toks if t in u_toks or any(len(t) > 3 and len(u) > 3 and (u.startswith(t[:4]) or t.startswith(u[:4])) for u in u_toks)]
+    pct = min(100, round((len(matched) / len(e_toks)) * 100))
+    missing = [t for t in sorted(e_toks) if t not in matched][:3]
+
+    if pct >= 60 or ua.lower() in ea.lower() and len(ua) >= 4:
+        return {"status": "Correct", "score": max(pct, 75), "feedback": f"✓ Great! Key concepts matched ({max(pct, 75)}%)."}
+    if pct >= 25:
+        miss_txt = f" Try including: {', '.join(missing)}." if missing else ""
+        return {"status": "Partially Correct", "score": pct, "feedback": f"◐ Almost there ({pct}%).{miss_txt}"}
+    miss_txt = f" Key terms: {', '.join(missing)}." if missing else ""
+    return {"status": "Needs Review", "score": pct, "feedback": f"✕ Review the solution below.{miss_txt}"}
