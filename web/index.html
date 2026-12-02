@@ -119,6 +119,9 @@ iframe.prev{width:100%;height:260px;border:1px solid var(--bd);border-radius:10p
 .io-side>.out,.io-side>.con-wrap{display:flex;flex-direction:column;min-height:200px}
 .io-side .con{max-height:none;flex:1;min-height:175px}
 .io-side>.out:empty::before{content:"Executed output will appear here ▶";display:flex;align-items:center;justify-content:center;flex:1;min-height:198px;color:var(--mut);font-size:12.5px;border:1px dashed var(--bd);border-radius:10px;padding:12px;text-align:center}
+.idle-prompt-row{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.idle-prompt-lbl{color:var(--ac2);font-weight:600;white-space:pre-wrap}
+.idle-prompt-in{flex:1;min-width:120px;background:transparent;border:0;border-bottom:1.5px solid var(--ac);color:var(--tx);font:13px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace;padding:2px 4px;outline:none}
 .an-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 14px}
 .an-card{background:var(--ed);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
 .an-card span{font-size:12px;color:var(--mut);display:block}
@@ -181,16 +184,6 @@ iframe.prev{width:100%;height:260px;border:1px solid var(--bd);border-radius:10p
   <div id="analyticsBody"><div class="load">Loading analytics</div></div>
   <div class="bar" style="margin-top:12px;justify-content:flex-end">
     <button class="btn" id="closeAnalytics">Close</button>
-  </div>
-</dialog>
-
-<dialog id="stdinDlg" style="width:min(480px,94vw)">
-  <h3 style="margin-top:0">⌨ Program Input (IDLE / Stdin)</h3>
-  <p class="mut" id="stdinHints" style="font-size:13px;margin:0 0 10px">This program reads input. Enter one line per input prompt:</p>
-  <textarea class="ed" id="stdinModalVal" rows="4" style="min-height:95px" placeholder="Type input line(s) here...&#10;e.g. Manav"></textarea>
-  <div class="bar" style="margin-top:12px;justify-content:flex-end">
-    <button class="btn" id="stdinCancel">Run Without Input</button>
-    <button class="btn pri" id="stdinGo">Run with Input ▶</button>
   </div>
 </dialog>
 
@@ -265,33 +258,38 @@ let uid=0;const blocks={};
 function needsInput(code){
   return /\b(input\s*\(|sys\.stdin|Scanner\b|BufferedReader\b|scanf\s*\(|std::cin\b|cin\s*>>|getline\s*\(|prompt\s*\(|readline\s*\(|fmt\.Scan|io::stdin|fs\.readFileSync\s*\(\s*0)/.test(code||'');
 }
-function extractPrompts(code){
-  const out=[];
-  const re=/(?:input|prompt)\s*\(\s*(['"`])((?:\\.|(?!\1).)*)\1\s*\)/g;
-  let m; while((m=re.exec(code||''))!==null) out.push(m[2]);
-  return out;
-}
-function askProgramInput(code){
+function askInlineInput(preEl, promptText){
   return new Promise(resolve=>{
-    const prompts=extractPrompts(code);
-    $('#stdinHints').textContent=prompts.length
-      ? 'Detected prompt(s): ' + prompts.map(p=>`"${p}"`).join(', ') + ' — enter one line per input:'
-      : 'This program reads input. Enter one line per input (or leave blank):';
-    const box=$('#stdinModalVal');
-    box.value='';
-    const dlg=$('#stdinDlg');
-    const done=v=>{dlg.close();$('#stdinGo').onclick=null;$('#stdinCancel').onclick=null;resolve(v);};
-    $('#stdinGo').onclick=()=>done(box.value);
-    $('#stdinCancel').onclick=()=>done('');
-    dlg.showModal();
-    setTimeout(()=>box.focus(),40);
+    const row=document.createElement('div');
+    row.className='idle-prompt-row';
+    const lbl=document.createElement('span');
+    lbl.className='idle-prompt-lbl';
+    lbl.textContent=promptText||'';
+    const inp=document.createElement('input');
+    inp.type='text';
+    inp.className='idle-prompt-in';
+    inp.placeholder='Type input and press Enter...';
+    row.appendChild(lbl);
+    row.appendChild(inp);
+    preEl.appendChild(row);
+    preEl.scrollTop=preEl.scrollHeight;
+    setTimeout(()=>inp.focus(),20);
+    inp.addEventListener('keydown',e=>{
+      if(e.key==='Enter'){
+        e.preventDefault();
+        const val=inp.value;
+        row.remove();
+        preEl.appendChild(document.createTextNode((promptText||'')+val+'\n'));
+        preEl.scrollTop=preEl.scrollHeight;
+        resolve(val);
+      }
+    });
   });
 }
 
 function codeBlock(code,{name='code',run=true,replace=false}={}){
   const id='b'+(++uid);blocks[id]=code;const ext=LANGS[S.lang][0];
-  const hasIn=run && needsInput(code);
-  const stdinBar=run?`<div class="stdin-row" style="margin-top:6px;display:${hasIn?'block':'none'}"><textarea class="in stdin-in" rows="2" style="resize:vertical;font:12.5px/1.4 ui-monospace,Consolas,monospace" placeholder="Program input (stdin — one line per input)"></textarea></div>`:'';
+  const stdinBar=run?`<div class="stdin-row" style="margin-top:6px;display:none"><textarea class="in stdin-in" rows="2" style="resize:vertical;font:12.5px/1.4 ui-monospace,Consolas,monospace" placeholder="Optional batch stdin (one line per input)"></textarea></div>`:'';
   const inner = run
     ? `<div class="io-side"><pre><code>${hl(code)}</code></pre><div class="out"></div></div>${stdinBar}`
     : `<pre><code>${hl(code)}</code></pre><div class="out"></div>`;
@@ -580,12 +578,44 @@ document.addEventListener('click', e => {
   go('learn');
 });
 
+async function runInteractivePython(code, out){
+  out.innerHTML='<pre class="con ok"></pre>';
+  const pre=out.querySelector('pre');
+  try{
+    const base=(location.protocol==='file:')?'http://127.0.0.1:8001':'';
+    const st=await (await fetch(base+'/api/run/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:'Python',code,stdin:''})})).json();
+    if(st.error){pre.className='con err';pre.textContent=st.error;return;}
+    const sid=st.session_id;
+    let promptActive=false;
+    while(true){
+      const p=await (await fetch(base+'/api/run/poll/'+sid)).json();
+      if(p.output){
+        pre.appendChild(document.createTextNode(p.output));
+        pre.scrollTop=pre.scrollHeight;
+      }
+      if(p.waiting_prompt!==null && p.waiting_prompt!==undefined && !promptActive){
+        promptActive=true;
+        const val=await askInlineInput(pre, p.waiting_prompt);
+        promptActive=false;
+        await fetch(base+'/api/run/input/'+sid,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({line:val})});
+        continue;
+      }
+      if(p.done){
+        pre.className='con '+(p.ok?'ok':'err');
+        if(!p.ok) trackEvent({errors:1});
+        if(!pre.textContent.trim()) pre.textContent='(no output)';
+        break;
+      }
+    }
+  }catch(e){
+    trackEvent({errors:1});
+    pre.className='con err';
+    pre.textContent=String(e.message||e);
+  }
+}
+
 async function runCode(code,out,stdin='',stdinEl=null){
   if(S.lang==='HTML/CSS'){out.innerHTML=`<iframe class="prev" sandbox="allow-scripts" srcdoc="${esc(code)}"></iframe>`;return}
-  if(!stdin.trim() && needsInput(code) && !(useWasm && S.lang==='Python')){
-    stdin = await askProgramInput(code);
-    if(stdinEl && stdin){ stdinEl.value = stdin; const r=stdinEl.closest('.stdin-row'); if(r)r.style.display='block'; }
-  }
   if(useWasm && S.lang==='JavaScript'){
     const logs=[], orig=console.log;
     try{
@@ -600,6 +630,10 @@ async function runCode(code,out,stdin='',stdinEl=null){
     out.innerHTML='<div class="load">Running in Pyodide WASM</div>';
     try{const r=await runWasmPython(code,stdin);if(!r.ok)trackEvent({errors:1});out.innerHTML=`<pre class="con ${r.ok?'ok':'err'}">[Pyodide WASM]\n${esc(r.output)}</pre>`}
     catch(e){trackEvent({errors:1});out.innerHTML=`<pre class="con err">${esc(e.message)}</pre>`}
+    return;
+  }
+  if(S.lang==='Python' && !stdin.trim() && location.protocol!=='file:'){
+    await runInteractivePython(code, out);
     return;
   }
   out.innerHTML='<div class="load">Running</div>';
