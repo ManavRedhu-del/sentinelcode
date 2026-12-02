@@ -380,8 +380,12 @@ function svgHBarChart(items, color='var(--bad)'){
 }
 
 $('#closeAnalytics').onclick = () => $('#analyticsDlg').close();
-$('#resetAnalytics').onclick = () => {
+$('#resetAnalytics').onclick = async () => {
   store.set('analytics', { seconds: 0, practiceDone: 0, localErrors: 0, daily: {} });
+  try {
+    const base = (location.protocol === 'file:') ? 'http://127.0.0.1:8001' : '';
+    await fetch(base + '/api/metrics/reset', { method: 'POST' });
+  } catch {}
   $('#analyticsBtn').click();
 };
 $('#analyticsBtn').onclick = async () => {
