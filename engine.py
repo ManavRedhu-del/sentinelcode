@@ -90,6 +90,13 @@ def get_telemetry() -> dict:
     return _load_telemetry()
 
 
+def reset_error_telemetry() -> None:
+    data = _load_telemetry()
+    data["errors_by_lang"] = {}
+    data.setdefault("metrics", {})["remediations_issued"] = 0
+    _save_telemetry(data)
+
+
 _STOPWORDS = {
     "the", "and", "for", "with", "that", "this", "from", "into", "your", "you",
     "code", "program", "write", "using", "should", "wrong", "answer", "missing",
