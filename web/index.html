@@ -263,7 +263,7 @@ $('#saveKey').onclick=async()=>{
 function hl(code){const l=LANGS[S.lang][1];try{return window.hljs?hljs.highlight(code,{language:l}).value:esc(code)}catch{return esc(code)}}
 let uid=0;const blocks={};
 function needsInput(code){
-  return /\b(input\s*\(|sys\.stdin|Scanner\b|BufferedReader\b|scanf\s*\(|std::cin\b|cin\s*>>|getline\s*\(|prompt\s*\(|readline\s*\(|fmt\.Scan|io::stdin)/.test(code||'');
+  return /\b(input\s*\(|sys\.stdin|Scanner\b|BufferedReader\b|scanf\s*\(|std::cin\b|cin\s*>>|getline\s*\(|prompt\s*\(|readline\s*\(|fmt\.Scan|io::stdin|fs\.readFileSync\s*\(\s*0)/.test(code||'');
 }
 function extractPrompts(code){
   const out=[];
@@ -687,14 +687,14 @@ function viewBuild(){
 
 /* PRACTICE */
 function viewPractice(){
-  $('#main').innerHTML=split(`<div class="bar"><select id="lvl">${['Beginner','Intermediate','Expert'].map(x=>`<option${x===S.level?' selected':''}>${x}</option>`).join('')}</select><button class="btn pri" id="newQ">New question</button></div><div id="qBox" style="margin-top:12px"><p class="mut">Pick a level and generate a question.</p></div><div id="fb"></div>`,
+  $('#main').innerHTML=split(`<div class="bar"><select id="lvl">${['Beginner','Intermediate','Expert'].map(x=>`<option${x===S.level?' selected':''}>${x}</option>`).join('')}</select><select id="qType" title="Question Type"><option value="any">All Question Types</option><option value="input">Input-Based (stdin)</option></select><button class="btn pri" id="newQ">New question</button></div><div id="qBox" style="margin-top:12px"><p class="mut">Pick a level and generate a question.</p></div><div id="fb"></div>`,
    `<div class="io-side" style="flex:1;min-height:0">${editor('Write your answer (code or text)')}${consoleBox()}</div><div class="bar"><button class="btn pri" id="sub1" disabled>Submit Answer</button></div>`);
   wireRun();let q=null;const seen=store.get(S.lang+':seen',[]);
   $('#lvl').onchange=e=>S.level=e.target.value;
   $('#newQ').onclick=()=>{$('#fb').innerHTML='';guarded($('#newQ'),$('#qBox'),async()=>{
-    q=await api('practice/question',{level:S.level,seen});seen.push(q.title);store.set(S.lang+':seen',seen.slice(-500));
-    $('#qBox').innerHTML=`<h3>${esc(q.title)}</h3><p style="white-space:pre-wrap">${esc(q.question)}</p>`;
-    $('#code').value=q.starter_code||'';$('#sub1').disabled=false})};
+    q=await api('practice/question',{level:S.level,q_type:$('#qType').value,seen});seen.push(q.title);store.set(S.lang+':seen',seen.slice(-500));
+    $('#qBox').innerHTML=`<h3>${esc(q.title)}</h3><p style="white-space:pre-wrap">${esc(q.question)}</p>${q.sample_stdin?`<p class="mut" style="font-size:12.5px"><b>Sample stdin:</b> <code>${esc(q.sample_stdin)}</code></p>`:''}`;
+    $('#code').value=q.starter_code||'';if(q.sample_stdin)$('#stdin').value=q.sample_stdin;$('#sub1').disabled=false})};
   $('#sub1').onclick=()=>{guarded($('#sub1'),$('#fb'),async()=>{
     const r=await api('practice/grade',{question:q.question,code:$('#code').value});
     const v=(r.verdict||'').split(' ')[0];
