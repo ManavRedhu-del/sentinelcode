@@ -174,6 +174,7 @@ class RunBody(BaseModel):
 class PracticeQBody(BaseModel):
     lang: str = ""
     level: str = "Beginner"
+    q_type: str = "any"
     seen: list[str] = []
 
 
@@ -576,7 +577,8 @@ def _save_cache(data: dict) -> None:
 @app.post("/api/practice/question")
 def practice_question(body: PracticeQBody):
     cache = _load_cache()
-    lang_bank = cache.get("practice_questions", {}).get(body.lang, {}).get(body.level, [])
+    q_bucket = f"{body.level}:input" if body.q_type == "input" else body.level
+    lang_bank = cache.get("practice_questions", {}).get(body.lang, {}).get(q_bucket, [])
     seen_set = set(body.seen or [])
     for q in lang_bank:
         if q.get("title") not in seen_set:
@@ -586,19 +588,27 @@ def practice_question(body: PracticeQBody):
 
     record_metric("cache_misses")
     seen_str = ", ".join(body.seen[-15:]) if body.seen else "none"
+    input_rule = (
+        "The question MUST require reading interactive user input from standard input "
+        "(e.g., input() in Python, Scanner in Java, scanf in C, cin in C++, fs.readFileSync(0,'utf8') in JS/TS, fmt.Scan in Go, io::stdin in Rust) and printing the result."
+        if body.q_type == "input"
+        else "Include interactive standard input (input()/Scanner/scanf/cin/stdin) in roughly half of the questions."
+    )
     prompt = (
         f"Generate a {body.level} {body.lang} coding practice question.\n"
+        f"{input_rule}\n"
         f"Already seen titles (avoid these): {seen_str}.\n"
         "Make it unique, hands-on, and educational."
     )
     schema = {
         "title": "Short question title",
         "question": "Full problem statement with requirements",
-        "starter_code": "Starter code skeleton (string, may be empty)"
+        "starter_code": "Starter code skeleton (string, may be empty)",
+        "sample_stdin": "Sample newline-separated standard input lines if the question reads stdin, else empty string"
     }
     res = gemini(prompt, schema)
     # Persist newly generated question into the single cache file
-    cache.setdefault("practice_questions", {}).setdefault(body.lang, {}).setdefault(body.level, []).append(res)
+    cache.setdefault("practice_questions", {}).setdefault(body.lang, {}).setdefault(q_bucket, []).append(res)
     _save_cache(cache)
     return res
 
