@@ -98,18 +98,29 @@ def gemini(prompt: str, schema: dict | None = None) -> dict | str:
         full_prompt = prompt
 
     models_to_try = []
-    for m in [_get_model(), "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash"]:
+    for m in [_get_model(), "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.7-flash"]:
         if m and m not in models_to_try:
             models_to_try.append(m)
+    if "gemini-3.5-flash-lite" in models_to_try:
+        # Quick second attempt on flash-lite before falling back to slower models
+        models_to_try.insert(1, "gemini-3.5-flash-lite")
 
-    cfg = types.GenerateContentConfig(
-        temperature=0.1,
-        response_mime_type="application/json" if schema else None,
-    )
+    cfg_kwargs = {
+        "temperature": 0.1,
+        "max_output_tokens": 1200,
+        "response_mime_type": "application/json" if schema else None,
+    }
+    try:
+        cfg = types.GenerateContentConfig(
+            **cfg_kwargs,
+            thinking_config=types.ThinkingConfig(thinking_budget=0),
+        )
+    except Exception:
+        cfg = types.GenerateContentConfig(**cfg_kwargs)
 
     raw = ""
     last_err = None
-    for m in models_to_try:
+    for idx, m in enumerate(models_to_try):
         try:
             resp = client.models.generate_content(
                 model=m,
@@ -122,7 +133,12 @@ def gemini(prompt: str, schema: dict | None = None) -> dict | str:
         except Exception as e:
             last_err = e
             err_s = str(e)
+            if "thinking" in err_s.lower() and "400" in err_s:
+                cfg = types.GenerateContentConfig(**cfg_kwargs)
+                continue
             if any(code in err_s for code in ("404", "503", "504", "429", "UNAVAILABLE", "NOT_FOUND", "DEADLINE_EXCEEDED", "10053", "10054", "Connection", "Timeout", "RemoteDisconnected")):
+                if idx == 0:
+                    time.sleep(0.35)
                 continue
             raise HTTPException(status_code=502, detail=f"Gemini error: {e}")
 
@@ -1083,6 +1099,13 @@ def create(body: CreateBody):
 
 
 # ── serve static web/ ──────────────────────────────────────────────────────
+@app.middleware("http")
+async def _no_stale_html(request: Request, call_next):
+    resp = await call_next(request)
+    if request.url.path == "/" or request.url.path.endswith(".html"):
+        resp.headers["Cache-Control"] = "no-store"
+    return resp
+
 app.mount("/", StaticFiles(directory=str(Path(__file__).parent / "web"), html=True), name="web")
 
 if __name__ == "__main__":
