@@ -684,7 +684,7 @@ $('#analyticsBtn').onclick = async () => {
     </div>`;
 };
 
-async function runWasmPython(code, stdin='') {
+async function runWasmPython(code, stdin='', out=null) {
   if (!_pyodide) {
     if (!window.loadPyodide) {
       await new Promise((res, rej) => {
@@ -697,29 +697,33 @@ async function runWasmPython(code, stdin='') {
     _pyodide = await window.loadPyodide();
   }
   const lines = [];
-  _pyodide.setStdout({ batched: s => lines.push(s) });
-  _pyodide.setStderr({ batched: s => lines.push(s) });
+  let preEl = null;
+  if (out) { out.innerHTML = '<pre class="con ok"></pre>'; preEl = out.querySelector('pre'); }
+  const appendOut = (s) => {
+    lines.push(s);
+    if (preEl) { preEl.appendChild(document.createTextNode(s + '\n')); preEl.scrollTop = preEl.scrollHeight; }
+  };
+  _pyodide.setStdout({ batched: appendOut });
+  _pyodide.setStderr({ batched: appendOut });
   window._scStdinLines = (stdin || '').split(/\r?\n/);
   if (window._scStdinLines.length === 1 && window._scStdinLines[0] === '') window._scStdinLines = [];
-  window._scOutLines = lines;
+  window._scAskInline = async (prompt) => {
+    if (window._scStdinLines.length > 0) return String(window._scStdinLines.shift());
+    if (preEl) return await askInlineInput(preEl, String(prompt || '> '));
+    return js.window.prompt(String(prompt || 'Enter input:')) ?? '';
+  };
   try {
     await _pyodide.runPythonAsync(
-      "import sys, io, builtins, js\n" +
-      "def _sc_input(prompt=''):\n" +
-      "    if js.window._scStdinLines.length > 0:\n" +
-      "        val = str(js.window._scStdinLines.shift())\n" +
-      "    else:\n" +
-      "        res = js.window.prompt(str(prompt) if prompt else 'Enter input:')\n" +
-      "        if res is None: raise EOFError('Input cancelled')\n" +
-      "        val = str(res)\n" +
-      "    if prompt: print(prompt + val)\n" +
-      "    return val\n" +
+      "import builtins, js\n" +
+      "async def _sc_input(prompt=''):\n" +
+      "    val = await js.window._scAskInline(str(prompt))\n" +
+      "    return str(val)\n" +
       "builtins.input = _sc_input\n"
     );
     await _pyodide.runPythonAsync(code);
-    return { ok: true, output: lines.join('\n') || '(no output)' };
+    return { ok: true, output: lines.join('\n') || '(no output)', streamed: !!preEl };
   } catch (e) {
-    return { ok: false, output: String(e) };
+    return { ok: false, output: String(e), streamed: false };
   }
 }
 
@@ -816,13 +820,27 @@ async function runCode(code,out,stdin='',stdinEl=null){
   }
   if(useWasm && S.lang==='Python'){
     out.innerHTML='<div class="load">Running in Pyodide WASM</div>';
-    try{const r=await runWasmPython(code,stdin);if(!r.ok)trackEvent({errors:1});out.innerHTML=`<pre class="con ${r.ok?'ok':'err'}">[Pyodide WASM]\n${esc(r.output)}</pre>`}
-    catch(e){trackEvent({errors:1});out.innerHTML=`<pre class="con err">${esc(e.message)}</pre>`}
+    try{
+      const r=await runWasmPython(code,stdin,out);
+      if(!r.ok)trackEvent({errors:1});
+      if(!r.streamed) out.innerHTML=`<pre class="con ${r.ok?'ok':'err'}">[Pyodide WASM]\n${esc(r.output)}</pre>`;
+    }catch(e){trackEvent({errors:1});out.innerHTML=`<pre class="con err">${esc(e.message)}</pre>`}
     return;
   }
   if(S.lang==='Python' && !stdin.trim() && location.protocol!=='file:'){
     await runInteractivePython(code, out);
     return;
+  }
+  if(!stdin.trim() && needsInput(code)){
+    out.innerHTML='<pre class="con ok"></pre>';
+    const pre=out.querySelector('pre');
+    const calls=(code.match(/\b(input\s*\(|Scanner\b|\bnext(?:Int|Line|Double)\s*\(|scanf\s*\(|cin\s*>>|getline\s*\(|fmt\.Scan|read_line)/g)||[]).length||1;
+    const collected=[];
+    for(let i=0;i<Math.min(calls,6);i++){
+      const v=await askInlineInput(pre, `Input ${i+1}: `);
+      collected.push(v);
+    }
+    stdin=collected.join('\n');
   }
   out.innerHTML='<div class="load">Running</div>';
   try{const r=await api('run',{code,stdin});if(!r.ok)trackEvent({errors:1});out.innerHTML=`<pre class="con ${r.ok?'ok':'err'}">${esc(r.output)}</pre>${r.exec_ms!=null?`<div class="mut" style="font-size:11px;margin-top:4px">⏱ Executed in ${r.exec_ms} ms</div>`:''}`}
@@ -936,7 +954,7 @@ function viewPractice(){
   $('#newQ').onclick=()=>{$('#fb').innerHTML='';guarded($('#newQ'),$('#qBox'),async()=>{
     q=await api('practice/question',{level:S.level,q_type:$('#qType').value,seen});seen.push(q.title);store.set(S.lang+':seen',seen.slice(-500));
     $('#qBox').innerHTML=`<h3>${esc(q.title)}</h3><p style="white-space:pre-wrap">${esc(q.question)}</p>${q.sample_stdin?`<p class="mut" style="font-size:12.5px"><b>Sample stdin:</b> <code>${esc(q.sample_stdin)}</code></p>`:''}`;
-    $('#code').value=q.starter_code||'';if(q.sample_stdin)$('#stdin').value=q.sample_stdin;$('#sub1').disabled=false})};
+    $('#code').value=q.starter_code||'';$('#stdin').value='';$('#sub1').disabled=false})};
   $('#sub1').onclick=()=>{guarded($('#sub1'),$('#fb'),async()=>{
     const r=await api('practice/grade',{question:q.question,code:$('#code').value});
     const v=(r.verdict||'').split(' ')[0];
