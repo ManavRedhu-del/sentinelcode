@@ -340,7 +340,7 @@ function askInlineInput(preEl, promptText){
     row.className='idle-prompt-row';
     const lbl=document.createElement('span');
     lbl.className='idle-prompt-lbl';
-    lbl.textContent=promptText||'';
+    lbl.textContent=promptText||'> ';
     const inp=document.createElement('input');
     inp.type='text';
     inp.className='idle-prompt-in';
