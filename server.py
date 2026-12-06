@@ -73,6 +73,27 @@ def _get_client(api_key: str):
     return _CLIENT_CACHE[api_key]
 
 
+def _parse_json_strict(raw: str) -> dict | None:
+    s = raw.strip()
+    if "```" in s:
+        parts = s.split("```")
+        if len(parts) >= 2:
+            s = parts[1]
+            if s.startswith("json"):
+                s = s[4:]
+            s = s.strip()
+    try:
+        return json.loads(s)
+    except json.JSONDecodeError:
+        start, end = s.find("{"), s.rfind("}")
+        if start != -1 and end > start:
+            try:
+                return json.loads(s[start:end + 1])
+            except json.JSONDecodeError:
+                pass
+    return None
+
+
 # ── Gemini helper ──────────────────────────────────────────────────────────
 def gemini(prompt: str, schema: dict | None = None) -> dict | str:
     """
@@ -107,7 +128,7 @@ def gemini(prompt: str, schema: dict | None = None) -> dict | str:
 
     cfg = types.GenerateContentConfig(
         temperature=0.1,
-        max_output_tokens=1200,
+        max_output_tokens=8192,
         response_mime_type="application/json" if schema else None,
     )
 
@@ -121,8 +142,13 @@ def gemini(prompt: str, schema: dict | None = None) -> dict | str:
                 config=cfg,
             )
             raw = (resp.text or "").strip()
-            last_err = None
-            break
+            if schema:
+                parsed = _parse_json_strict(raw)
+                if parsed is not None:
+                    return parsed
+                last_err = ValueError(f"Non-JSON response: {raw[:200]}")
+                continue
+            return raw
         except Exception as e:
             last_err = e
             err_s = str(e)
@@ -132,32 +158,7 @@ def gemini(prompt: str, schema: dict | None = None) -> dict | str:
                 continue
             raise HTTPException(status_code=502, detail=f"Gemini error: {e}")
 
-    if last_err is not None:
-        raise HTTPException(status_code=502, detail=f"Gemini error: {last_err}")
-
-    if schema:
-        # Strip markdown code fences if model wrapped it anyway
-        if "```" in raw:
-            parts = raw.split("```")
-            if len(parts) >= 2:
-                raw = parts[1]
-                if raw.startswith("json"):
-                    raw = raw[4:]
-        raw = raw.strip()
-        try:
-            return json.loads(raw)
-        except json.JSONDecodeError:
-            # Try extracting outermost JSON object
-            start = raw.find("{")
-            end = raw.rfind("}")
-            if start != -1 and end > start:
-                try:
-                    return json.loads(raw[start:end + 1])
-                except json.JSONDecodeError:
-                    pass
-            raise HTTPException(status_code=502, detail=f"Gemini returned non-JSON: {raw[:300]}")
-
-    return raw
+    raise HTTPException(status_code=502, detail=f"Gemini error: {last_err}")
 
 
 # ── FastAPI app ────────────────────────────────────────────────────────────
