@@ -623,7 +623,9 @@ def run_start(body: RunBody):
     wrapper.write_text(
         "import builtins, json, sys\n"
         "def _sc_input(prompt=''):\n"
-        "    sys.stdout.write('\\x1e__SC_PROMPT__:' + json.dumps(str(prompt)) + '\\x1e\\n')\n"
+        "    sys.stdout.flush()\n"
+        "    sys.stderr.flush()\n"
+        "    sys.stdout.write('\\n\\x1e__SC_PROMPT__:' + json.dumps(str(prompt)) + '\\x1e\\n')\n"
         "    sys.stdout.flush()\n"
         "    line = sys.stdin.readline()\n"
         "    if line == '':\n"
@@ -664,8 +666,13 @@ def run_start(body: RunBody):
         try:
             for raw in proc.stdout:
                 sess["ts"] = time.time()
-                if raw.startswith("\x1e__SC_PROMPT__:") and raw.rstrip("\r\n").endswith("\x1e"):
-                    payload = raw.rstrip("\r\n")[len("\x1e__SC_PROMPT__:"):-1]
+                if "\x1e__SC_PROMPT__:" in raw:
+                    before, rest = raw.split("\x1e__SC_PROMPT__:", 1)
+                    if before:
+                        sess["chunks"].append(before)
+                    payload = rest.rstrip("\r\n")
+                    if payload.endswith("\x1e"):
+                        payload = payload[:-1]
                     try:
                         sess["waiting_prompt"] = json.loads(payload)
                     except Exception:
@@ -689,10 +696,10 @@ def run_poll(sid: str):
     if not sess:
         return JSONResponse(status_code=404, content={"error": "Session not found"})
     # Brief wait if nothing ready yet and not done/waiting
-    for _ in range(8):
+    for _ in range(15):
         if sess["chunks"] or sess["waiting_prompt"] is not None or sess["done"]:
             break
-        time.sleep(0.03)
+        time.sleep(0.02)
     chunks = sess["chunks"][:]
     sess["chunks"].clear()
     out = {
