@@ -334,6 +334,22 @@ let uid=0;const blocks={}, blocksOrig={};
 function needsInput(code){
   return /\b(input\s*\(|sys\.stdin|Scanner\b|BufferedReader\b|scanf\s*\(|std::cin\b|cin\s*>>|getline\s*\(|prompt\s*\(|readline\s*\(|fmt\.Scan|io::stdin|fs\.readFileSync\s*\(\s*0)/.test(code||'');
 }
+function extractInputLinePrompts(code){
+  const lines=(code||'').split(/\r?\n/);
+  const re=/\b(input\s*\(|\bnext(?:Int|Line|Double|Float|Boolean)?\s*\(|scanf\s*\(|cin\s*>>|getline\s*\(|fmt\.Scan|read_line|readline\s*\(|fs\.readFileSync\s*\(\s*0)/;
+  const out=[];
+  for(let i=0;i<lines.length && out.length<6;i++){
+    const ln=lines[i].trim();
+    if(!re.test(ln))continue;
+    if(/\bScanner\b\s+\w+\s*=/.test(ln) && !/\bnext\w*\s*\(/.test(ln))continue;
+    const prev=i>0?lines[i-1].trim():'';
+    const pm=(ln.match(/(?:input|prompt)\s*\(\s*(['"`])((?:\\.|(?!\1).)*)\1/) ||
+              prev.match(/(?:printf|System\.out\.print(?:ln)?|fmt\.Print(?:f|ln)?|print!)\s*\(\s*"([^"]+)"/) ||
+              prev.match(/cout\s*<<\s*"([^"]+)"/));
+    out.push(pm ? (pm[2]||pm[1]) : (ln.slice(0,48)+(ln.length>48?'...':'')+' > '));
+  }
+  return out.length?out:['stdin > '];
+}
 function askInlineInput(preEl, promptText){
   return new Promise(resolve=>{
     const row=document.createElement('div');
@@ -834,10 +850,10 @@ async function runCode(code,out,stdin='',stdinEl=null){
   if(!stdin.trim() && needsInput(code)){
     out.innerHTML='<pre class="con ok"></pre>';
     const pre=out.querySelector('pre');
-    const calls=(code.match(/\b(input\s*\(|Scanner\b|\bnext(?:Int|Line|Double)\s*\(|scanf\s*\(|cin\s*>>|getline\s*\(|fmt\.Scan|read_line)/g)||[]).length||1;
+    const prompts=extractInputLinePrompts(code);
     const collected=[];
-    for(let i=0;i<Math.min(calls,6);i++){
-      const v=await askInlineInput(pre, `Input ${i+1}: `);
+    for(const p of prompts){
+      const v=await askInlineInput(pre, p);
       collected.push(v);
     }
     stdin=collected.join('\n');
