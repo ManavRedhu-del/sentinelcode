@@ -1070,7 +1070,7 @@ def create(body: CreateBody):
         f"Build a complete, runnable {body.lang} program for this request:\n{body.prompt}\n\n"
         "IMPORTANT: SentinelCode has an interactive IDLE-style console that prompts the user live for every input.\n"
         "- If the program naturally needs user input (for example, a calculator asking for an operator and numbers, an ATM, a quiz, etc.), "
-        "use standard interactive input (input() in Python, cin >> in C++, scanf() in C, Scanner in Java, fmt.Scan in Go, io::stdin in Rust) with clear prompts.\n"
+        "use standard interactive input (input() in Python, cin >> in C++, scanf() in C, Scanner in Java, fmt.Scan in Go, io::stdin in Rust) with very simple, friendly everyday English prompts (e.g. 'Please enter your name: ', 'Choose an operator (+, -, *, /): ') so anyone can understand.\n"
         "- For a calculator, ask for the operator (+, -, *, /) first and then ask for the numbers.\n"
         "- Do NOT hardcode fake sample inputs or skip asking the user.\n"
         "Return a single complete file with no placeholders."
