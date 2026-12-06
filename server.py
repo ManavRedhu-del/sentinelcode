@@ -783,6 +783,10 @@ def practice_question(body: PracticeQBody):
 # ── /api/practice/grade ────────────────────────────────────────────────────
 @app.post("/api/practice/grade")
 def practice_grade(body: PracticeGBody):
+    import hashlib
+    ckey = "g:" + hashlib.sha256(f"{body.lang}\0{body.question}\0{body.code}".encode()).hexdigest()[:16]
+    if ckey in _RESP_CACHE:
+        return _RESP_CACHE[ckey]
     runtime_note = ""
     raw_err_text = ""
     if body.lang == "Python" and body.code.strip():
