@@ -49,12 +49,28 @@ def _get_key() -> str:
 
 def _get_model() -> str:
     load_dotenv(ENV_PATH, override=True)
-    return os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
+    return os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 
 
 def _has_key() -> bool:
     k = _get_key()
     return bool(k and k != "paste_your_key_here" and len(k) > 10)
+
+
+_CLIENT_CACHE: dict[str, object] = {}
+_RESP_CACHE: dict[str, dict] = {}
+
+
+def _get_client(api_key: str):
+    if api_key not in _CLIENT_CACHE:
+        from google import genai
+        from google.genai import types
+        _CLIENT_CACHE.clear()
+        _CLIENT_CACHE[api_key] = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(timeout=8000),
+        )
+    return _CLIENT_CACHE[api_key]
 
 
 # ── Gemini helper ──────────────────────────────────────────────────────────
@@ -67,13 +83,9 @@ def gemini(prompt: str, schema: dict | None = None) -> dict | str:
     if not _has_key():
         raise HTTPException(status_code=400, detail="GEMINI_API_KEY is missing. Click ⚙ Key to add it.")
 
-    from google import genai
     from google.genai import types
 
-    client = genai.Client(
-        api_key=_get_key(),
-        http_options=types.HttpOptions(timeout=15000),
-    )
+    client = _get_client(_get_key())
 
     if schema:
         full_prompt = (
@@ -86,7 +98,7 @@ def gemini(prompt: str, schema: dict | None = None) -> dict | str:
         full_prompt = prompt
 
     models_to_try = []
-    for m in [_get_model(), "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash"]:
+    for m in [_get_model(), "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash"]:
         if m and m not in models_to_try:
             models_to_try.append(m)
 
@@ -223,7 +235,7 @@ def status():
 @app.post("/api/key")
 def save_key(body: KeyBody):
     key = body.key.strip()
-    model = body.model.strip() or "gemini-3.8-flash"
+    model = body.model.strip() or "gemini-3.5-flash-lite"
     if not key:
         return JSONResponse(status_code=400, content={"error": "Key cannot be empty"})
     ENV_PATH.write_text(f"GEMINI_API_KEY={key}\nGEMINI_MODEL={model}\n", encoding="utf-8")
@@ -260,6 +272,10 @@ def _smoke_test_python(code: str) -> tuple[bool, str]:
 # ── /api/build ─────────────────────────────────────────────────────────────
 @app.post("/api/build")
 def build(body: BuildBody):
+    import hashlib
+    ckey = "b:" + hashlib.sha256(f"{body.lang}\0{body.code}".encode()).hexdigest()[:16]
+    if ckey in _RESP_CACHE:
+        return _RESP_CACHE[ckey]
     if not body.code.strip():
         raise HTTPException(status_code=422, detail="Code is empty")
 
@@ -339,6 +355,9 @@ def build(body: BuildBody):
         if rem:
             res["remediation"] = rem
 
+    if len(_RESP_CACHE) > 200:
+        _RESP_CACHE.clear()
+    _RESP_CACHE[ckey] = res
     return res
 
 
@@ -812,6 +831,9 @@ def practice_grade(body: PracticeGBody):
         if rem:
             res["remediation"] = rem
 
+    if len(_RESP_CACHE) > 200:
+        _RESP_CACHE.clear()
+    _RESP_CACHE[ckey] = res
     return res
 
 
