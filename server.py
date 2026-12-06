@@ -68,7 +68,7 @@ def _get_client(api_key: str):
         _CLIENT_CACHE.clear()
         _CLIENT_CACHE[api_key] = genai.Client(
             api_key=api_key,
-            http_options=types.HttpOptions(timeout=8000),
+            http_options=types.HttpOptions(timeout=12000),
         )
     return _CLIENT_CACHE[api_key]
 
