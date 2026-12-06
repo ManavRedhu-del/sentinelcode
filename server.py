@@ -1068,29 +1068,30 @@ def create(body: CreateBody):
     prompt = (
         f"You are an expert {body.lang} developer.\n"
         f"Build a complete, runnable {body.lang} program for this request:\n{body.prompt}\n\n"
-        "IMPORTANT: This code will be executed by a 'Run' button in a non-interactive sandbox where stdin is empty unless piped.\n"
-        "- Do NOT crash with EOFError or block waiting for interactive input when stdin is empty.\n"
-        "- If the program is interactive (e.g. uses input(), Scanner, cin, scanf), catch EOF / check if stdin has data, "
-        "and when no interactive input is available, automatically run a clean self-demo with sample inputs and print the output.\n"
+        "IMPORTANT: SentinelCode has an interactive IDLE-style console that prompts the user live for every input.\n"
+        "- If the program naturally needs user input (for example, a calculator asking for an operator and numbers, an ATM, a quiz, etc.), "
+        "use standard interactive input (input() in Python, cin >> in C++, scanf() in C, Scanner in Java, fmt.Scan in Go, io::stdin in Rust) with clear prompts.\n"
+        "- For a calculator, ask for the operator (+, -, *, /) first and then ask for the numbers.\n"
+        "- Do NOT hardcode fake sample inputs or skip asking the user.\n"
         "Return a single complete file with no placeholders."
     )
     schema = {
         "code": "The complete working code",
         "filename": f"suggested_filename.{body.lang.lower()[:3]}",
-        "run_instructions": "Explain that the user can click the 'Run' button right here in SentinelCode to execute immediately with no extra software needed.",
+        "run_instructions": "Explain that the user can click the 'Run' button right here in SentinelCode to run and type inputs interactively.",
         "libraries": "Any third-party libraries needed (empty string if none)",
         "sample_io": "Sample input and expected output"
     }
     res = gemini(prompt, schema)
 
-    # Self-test generated Python code; if it fails, auto-repair once before returning
+    # Self-test generated Python code; allow EOFError when code legitimately uses input()
     if body.lang == "Python" and res.get("code"):
         ok, err = _smoke_test_python(res["code"])
-        if not ok:
+        if not ok and not ("EOFError" in err and "input(" in res["code"]):
             repair_prompt = (
-                f"The Python code you just generated for '{body.prompt}' failed when executed in the sandbox:\n"
+                f"The Python code you just generated for '{body.prompt}' failed when executed:\n"
                 f"{err}\n\nCode:\n```python\n{res['code']}\n```\n"
-                "Fix the issue so it runs cleanly with no errors in a non-interactive sandbox and return the full JSON."
+                "Fix the syntax or runtime error while keeping interactive input() prompts intact, and return the full JSON."
             )
             res = gemini(repair_prompt, schema)
     return res
