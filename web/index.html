@@ -334,6 +334,12 @@ let uid=0;const blocks={}, blocksOrig={};
 function needsInput(code){
   return /\b(input\s*\(|sys\.stdin|Scanner\b|BufferedReader\b|scanf\s*\(|std::cin\b|cin\s*>>|getline\s*\(|prompt\s*\(|readline\s*\(|fmt\.Scan|io::stdin|fs\.readFileSync\s*\(\s*0)/.test(code||'');
 }
+function _friendlyVarPrompt(varName, hint=''){
+  const clean=(varName||'').replace(/^&/,'').trim();
+  const map={op:'operator (+, -, *, /)',operator:'operator (+, -, *, /)',ch:'choice',choice:'choice',n:'a number (n)',x:'a number (x)',y:'a number (y)',a:'first value (a)',b:'second value (b)',num:'a number',num1:'first number',num2:'second number',age:'your age',name:'your name',city:'city name'};
+  const label=map[clean.toLowerCase()] || (clean ? clean.replace(/_/g,' ') : 'a value');
+  return `Please enter ${label}${hint ? ' ('+hint+')' : ''}: `;
+}
 function extractInputLinePrompts(code){
   const lines=(code||'').split(/\r?\n/);
   const re=/\b(input\s*\(|\bnext(?:Int|Line|Double|Float|Boolean)?\s*\(|scanf\s*\(|cin\s*>>|getline\s*\(|fmt\.Scan|read_line|readline\s*\(|fs\.readFileSync\s*\(\s*0)/;
@@ -346,9 +352,33 @@ function extractInputLinePrompts(code){
     const pm=(ln.match(/(?:input|prompt)\s*\(\s*(['"`])((?:\\.|(?!\1).)*)\1/) ||
               prev.match(/(?:printf|System\.out\.print(?:ln)?|fmt\.Print(?:f|ln)?|print!)\s*\(\s*"([^"]+)"/) ||
               prev.match(/cout\s*<<\s*"([^"]+)"/));
-    out.push(pm ? (pm[2]||pm[1]) : (ln.slice(0,48)+(ln.length>48?'...':'')+' > '));
+    if(pm){
+      const txt=(pm[2]||pm[1]).replace(/\\n/g,'').trim();
+      out.push(txt.endsWith(':')?txt+' ':txt+': ');
+      continue;
+    }
+    const cinVars=[...ln.matchAll(/>>\s*([a-zA-Z_]\w*)/g)].map(m=>m[1]);
+    if(cinVars.length){
+      for(const v of cinVars) if(out.length<6) out.push(_friendlyVarPrompt(v));
+      continue;
+    }
+    const scanVars=[...ln.matchAll(/&\s*([a-zA-Z_]\w*)/g)].map(m=>m[1]);
+    if(scanVars.length){
+      const hint=/%d|%ld/.test(ln)?'whole number':(/%f|%lf/.test(ln)?'decimal number':'');
+      for(const v of scanVars) if(out.length<6) out.push(_friendlyVarPrompt(v, hint));
+      continue;
+    }
+    const jv=ln.match(/\b([a-zA-Z_]\w*)\s*=\s*\w+\.next(Int|Line|Double|Float)?\s*\(/);
+    if(jv){
+      const hint=jv[2]==='Int'?'whole number':(jv[2]==='Double'||jv[2]==='Float'?'decimal number':'');
+      out.push(_friendlyVarPrompt(jv[1], hint));
+      continue;
+    }
+    const rv=ln.match(/read_line\s*\(\s*&mut\s+([a-zA-Z_]\w*)/);
+    if(rv){ out.push(_friendlyVarPrompt(rv[1])); continue; }
+    out.push('Please enter a value: ');
   }
-  return out.length?out:['stdin > '];
+  return out.length?out:['Please enter a value: '];
 }
 function askInlineInput(preEl, promptText){
   return new Promise(resolve=>{
@@ -356,11 +386,11 @@ function askInlineInput(preEl, promptText){
     row.className='idle-prompt-row';
     const lbl=document.createElement('span');
     lbl.className='idle-prompt-lbl';
-    lbl.textContent=promptText||'> ';
+    lbl.textContent=promptText||'Please enter a value: ';
     const inp=document.createElement('input');
     inp.type='text';
     inp.className='idle-prompt-in';
-    inp.placeholder='Type input and press Enter...';
+    inp.placeholder='Type your answer here and press Enter';
     row.appendChild(lbl);
     row.appendChild(inp);
     preEl.appendChild(row);
